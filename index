@@ -1,0 +1,3379 @@
+<!DOCTYPE html>
+<html lang="th">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   MUSEUM POINT | ในความทรงจำ
+  </title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+  <style>
+   * 
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+body {
+    font-family: 'Noto Sans Thai', sans-serif;
+    color: #4B382A;
+    min-height: 100vh;
+
+    /* รูปภาพพื้นหลัง */
+    background-image: url("background2.jpg");
+
+    /* ปรับรูปให้เต็มหน้าจอ */
+    background-size: cover;
+
+    /* จัดรูปไว้ตรงกลาง */
+    background-position: center center;
+
+    /* ไม่ให้รูปภาพซ้ำ */
+    background-repeat: no-repeat;
+
+    /* ให้พื้นหลังอยู่กับที่ */
+    background-attachment: fixed;
+}
+
+
+#jsflag {
+    display: none;
+    background: #52734D;
+    color: #FFFFFF;
+    text-align: center;
+    font-size: 12px;
+    padding: 6px;
+    font-weight: 700;
+}
+
+
+#errbox {
+    display:none;
+    background:#ffe3e1;
+    color:#b3261e;
+    font-size:12px;
+    padding:10px;
+    text-align:center;
+    border-bottom:1px solid #f3b8b3
+}
+
+.app {
+    max-width:520px;
+    margin:0 auto;
+    padding:14px 14px 40px;
+    display:flex;
+    flex-direction:column;
+    gap:14px
+}
+
+.glass {
+    background:rgba(255,255,255,.55);
+    backdrop-filter:blur(20px) saturate(160%);
+    -webkit-backdrop-filter:blur(20px) saturate(160%);
+    border:1px solid rgba(255,255,255,.7);
+    border-radius:26px;
+    box-shadow:0 12px 34px rgba(31,92,155,.16)
+}
+
+.card {
+    padding:18px
+}
+
+.head {
+    padding:16px 18px
+}
+
+.head-top {
+    display:flex;
+    gap:14px;
+    align-items:center
+}
+
+.logo {
+    width:62px;
+    height:62px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    font-size:30px;
+    background:linear-gradient(145deg,#4a9fe8,#1f6bbd);
+    box-shadow:0 8px 20px rgba(31,107,189,.4);
+    flex:none
+}
+
+.head-sub {
+    font-size:13px;
+    color:#6b93bb
+}
+
+.head-title {
+    font-size:25px;
+    font-weight:800;
+    color:#1c5a9e;
+    line-height:1.15
+}
+
+.head-sub2 {
+    font-size:14px;
+    font-weight:600;
+    color:#2f7fd4
+}
+
+.head-meta {
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:12px
+}
+
+.pill {
+    background:rgba(255,255,255,.75);
+    border:1px solid #fff;
+    border-radius:999px;
+    padding:7px 14px;
+    font-size:13px;
+    font-weight:600
+}
+
+.score-head {
+    display:flex;
+    justify-content:space-between;
+    align-items:center
+}
+
+.label {
+    font-size:14px;
+    font-weight:600;
+    color:#6b93bb
+}
+
+.chip {
+    border:none;
+    border-radius:999px;
+    padding:9px 16px;
+    font-family:inherit;
+    font-weight:700;
+    font-size:14px;
+    color:#8a5a00;
+    background:linear-gradient(145deg,#ffe9a8,#ffcf5c);
+    cursor:pointer
+}
+
+.score-main {
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    margin:6px 0 14px
+}
+
+.score-num {
+    font-size:74px;
+    font-weight:800;
+    line-height:1;
+    color:#1f6bbd
+}
+
+.score-unit {
+    font-size:36px;
+    font-weight:800;
+    color:#1c5a9e
+}
+
+.score-foot {
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    color:#6b93bb;
+    margin-bottom:7px
+}
+
+.bar {
+    height:14px;
+    border-radius:999px;
+    background:rgba(255,255,255,.7);
+    overflow:hidden;
+    border:1px solid #fff
+}
+
+.bar-fill {
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,#7cc4f5,#2f7fd4);
+    transition:.5s
+}
+
+.score-mini {
+    display:flex;
+    justify-content:space-between;
+    font-size:12px;
+    color:#6b93bb;
+    margin-top:8px
+}
+
+.scan-btn {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    width:100%;
+    border:1px solid rgba(255,255,255,.85);
+    cursor:pointer;
+    background:linear-gradient(140deg,#ffe9a8,#ffc94d);
+    border-radius:26px;
+    padding:16px 18px;
+    font-family:inherit;
+    box-shadow:0 14px 30px rgba(240,180,50,.38);
+    text-align:left;
+    color:#7a4e00
+}
+
+.scan-btn:active {
+    transform:scale(.97)
+}
+
+.scan-ico {
+    width:56px;
+    height:56px;
+    border-radius:18px;
+    background:#20344a;
+    color:#ffd35c;
+    display:grid;
+    place-items:center;
+    font-size:28px;
+    flex:none
+}
+
+.scan-txt {
+    flex:1
+}
+
+.scan-txt b {
+    font-size:19px;
+    display:block
+}
+
+.scan-txt small {
+    font-size:12.5px;
+    opacity:.85
+}
+
+.scan-arrow {
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:rgba(255,255,255,.6);
+    display:grid;
+    place-items:center;
+    font-size:24px
+}
+
+.tabs {
+    display:flex;
+    padding:6px;
+    gap:6px
+}
+
+.tab {
+    flex:1;
+    border:none;
+    background:transparent;
+    border-radius:20px;
+    padding:12px;
+    font-family:inherit;
+    font-size:15px;
+    font-weight:700;
+    color:#6b93bb;
+    cursor:pointer
+}
+
+.tab.active {
+    background:#fff;
+    color:#1c5a9e;
+    box-shadow:0 6px 14px rgba(31,92,155,.15)
+}
+
+.tabs.inner {
+    margin:4px 0 14px;
+    background:rgba(255,255,255,.55);
+    border-radius:20px
+}
+
+.tabs.inner .tab {
+    font-size:13px;
+    padding:10px 4px
+}
+
+.note {
+    display:flex;
+    gap:12px;
+    align-items:center;
+    padding:14px 16px;
+    border-left:5px solid #f7b733
+}
+
+.note small {
+    color:#6b93bb;
+    font-size:12.5px
+}
+
+.sec-head {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:12px
+}
+
+.sec-head h3 {
+    font-size:16.5px
+}
+
+.count {
+    background:rgba(255,255,255,.8);
+    border-radius:999px;
+    padding:5px 13px;
+    font-size:12.5px;
+    font-weight:700;
+    color:#6b93bb
+}
+
+.filter {
+    display:flex;
+    gap:7px;
+    margin-bottom:10px
+}
+
+.f {
+    border:1px solid rgba(255,255,255,.9);
+    background:rgba(255,255,255,.5);
+    border-radius:999px;
+    padding:6px 14px;
+    font-family:inherit;
+    font-size:12.5px;
+    font-weight:600;
+    color:#6b93bb;
+    cursor:pointer
+}
+
+.f.active {
+    background:#2f7fd4;
+    color:#fff;
+    border-color:#2f7fd4
+}
+
+.point-list {
+    max-height:360px;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+    gap:8px
+}
+
+.pt {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    background:rgba(255,255,255,.6);
+    border:1px solid #fff;
+    border-radius:18px;
+    padding:11px 13px
+}
+
+.pt.done {
+    background:rgba(219,245,228,.85);
+    border-color:#bfe6cb
+}
+
+.pt-no {
+    width:34px;
+    height:34px;
+    border-radius:12px;
+    background:#e8f2fb;
+    color:#2f7fd4;
+    display:grid;
+    place-items:center;
+    font-weight:800;
+    font-size:13px;
+    flex:none
+}
+
+.pt.done .pt-no {
+    background:#38a86a;
+    color:#fff
+}
+
+.pt-name {
+    flex:1;
+    font-size:14px;
+    font-weight:600;
+    line-height:1.3
+}
+
+.pt-pts {
+    font-size:12px;
+    font-weight:800;
+    color:#c98a00;
+    background:#fff3d0;
+    border-radius:999px;
+    padding:4px 10px;
+    flex:none
+}
+
+.pt.done .pt-pts {
+    color:#2d8a58;
+    background:#dff3e6
+}
+
+.his {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:11px 13px;
+    border-radius:16px;
+    background:rgba(255,255,255,.6);
+    margin-bottom:8px;
+    border:1px solid #fff
+}
+
+.his b {
+    font-size:14px
+}
+
+.his small {
+    color:#6b93bb;
+    font-size:11.5px
+}
+
+.empty {
+    text-align:center;
+    padding:26px 10px;
+    color:#6b93bb
+}
+
+.empty .big {
+    font-size:44px;
+    margin-bottom:6px
+}
+
+.reward-list {
+    display:flex;
+    flex-direction:column;
+    gap:11px
+}
+
+.rw {
+    display:flex;
+    align-items:center;
+    gap:13px;
+    border-radius:22px;
+    padding:14px;
+    border:1px solid #fff;
+    background:rgba(255,255,255,.62)
+}
+
+.rw-ico {
+    width:56px;
+    height:56px;
+    border-radius:18px;
+    display:grid;
+    place-items:center;
+    font-size:28px;
+    flex:none
+}
+
+.rw-info {
+    flex:1
+}
+
+.rw-info b {
+    font-size:16px;
+    display:block
+}
+
+.rw-info small {
+    color:#6b93bb;
+    font-size:12.5px
+}
+
+.rw button {
+    border:none;
+    border-radius:999px;
+    padding:10px 17px;
+    font-family:inherit;
+    font-weight:700;
+    font-size:13.5px;
+    color:#fff;
+    background:linear-gradient(140deg,#4aa3ea,#1f6bbd);
+    cursor:pointer
+}
+
+.rw button:disabled {
+    background:#cfdbe6;
+    color:#8ea4b8
+}
+
+.tk {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:rgba(255,255,255,.65);
+    border:1px dashed #9fc6e8;
+    border-radius:18px;
+    padding:12px;
+    margin-bottom:9px
+}
+
+.tk-s {
+    display:inline-block;
+    font-size:11.5px;
+    font-weight:800;
+    padding:4px 10px;
+    border-radius:999px
+}
+
+.s-wait {
+    background:#fff0cf;
+    color:#b4820d
+}
+
+.s-ok {
+    background:#dff3e6;
+    color:#2d8a58
+}
+
+.modal {
+    position:fixed;
+    inset:0;
+    background:rgba(18,52,86,.5);
+    z-index:90;
+    display:none;
+    align-items:flex-end;
+    justify-content:center
+}
+
+.modal.show {
+    display:flex
+}
+
+.sheet {
+    width:100%;
+    max-width:520px;
+    max-height:92vh;
+    overflow-y:auto;
+    background:#f2f9fe;
+    border-radius:28px 28px 0 0;
+    padding:18px
+}
+
+.sheet.center {
+    text-align:center
+}
+
+.sheet-head {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:14px
+}
+
+.sheet-head h3 {
+    font-size:17px
+}
+
+.x {
+    border:none;
+    background:rgba(0,0,0,.07);
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    font-size:16px;
+    cursor:pointer;
+    color:#17406e
+}
+
+#reader {
+    border-radius:20px;
+    overflow:hidden;
+    background:#000;
+    min-height:230px
+}
+
+.scan-hint {
+    text-align:center;
+    font-size:13px;
+    color:#6b93bb;
+    margin:10px 0
+}
+
+.manual {
+    display:flex;
+    gap:8px
+}
+
+.manual input {
+    flex:1
+}
+
+input,textarea {
+    width:100%;
+    font-family:inherit;
+    font-size:15px;
+    padding:12px 14px;
+    border-radius:16px;
+    border:1px solid #cfe3f3;
+    background:#fff;
+    color:#17406e;
+    outline:none
+}
+
+.manual button,#btnLogin {
+    border:none;
+    border-radius:16px;
+    padding:0 18px;
+    font-family:inherit;
+    font-weight:700;
+    color:#fff;
+    background:#2f7fd4;
+    cursor:pointer
+}
+
+.primary {
+    width:100%;
+    border:none;
+    border-radius:20px;
+    padding:15px;
+    font-family:inherit;
+    font-size:16px;
+    font-weight:700;
+    color:#fff;
+    background:linear-gradient(140deg,#4aa3ea,#1f6bbd);
+    cursor:pointer;
+    margin-top:6px
+}
+
+.form {
+    display:flex;
+    flex-direction:column;
+    gap:14px
+}
+
+.form label {
+    font-size:14.5px;
+    font-weight:600;
+    display:block
+}
+
+.form label input,.form label textarea {
+    margin-top:7px
+}
+
+.form i {
+    color:#e3504a;
+    font-style:normal
+}
+
+fieldset {
+    border:1px solid #d7e8f6;
+    border-radius:18px;
+    padding:12px 14px;
+    background:#fff
+}
+
+legend {
+    font-size:14.5px;
+    font-weight:600;
+    padding:0 6px
+}
+
+.r {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:8px 2px;
+    font-weight:500!important
+}
+
+.r input {
+    width:20px;
+    height:20px;
+    accent-color:#2f7fd4;
+    flex:none
+}
+
+.sat {
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap
+}
+
+.sat button {
+    flex:1;
+    min-width:62px;
+    border:1px solid #cfe3f3;
+    background:#fff;
+    border-radius:14px;
+    padding:10px 4px;
+    font-family:inherit;
+    font-size:13px;
+    font-weight:600;
+    color:#6b93bb;
+    cursor:pointer
+}
+
+.sat button.on {
+    background:#2f7fd4;
+    color:#fff;
+    border-color:#2f7fd4
+}
+
+/* Highlight Box */
+.highlight-box {
+    padding:16px;
+    border-left:5px solid #2f7fd4;
+    background:rgba(255,255,255,.7)
+}
+
+.highlight-box h4 {
+    font-size:15px;
+    color:#1c5a9e;
+    margin-bottom:8px;
+    display:flex;
+    align-items:center;
+    gap:6px
+}
+
+.hl-item {
+    font-size:13.5px;
+    color:#335c88;
+    margin-bottom:6px;
+    line-height:1.4
+}
+
+.hl-item b {
+    color:#17406e
+}
+
+/* Popup คะแนนกลางจอ & ดาวกระจาย */
+.modal-center {
+    align-items:center!important
+}
+
+.pop-card {
+    background:#fff;
+    border-radius:30px;
+    padding:30px 20px;
+    width:86%;
+    max-width:340px;
+    text-align:center;
+    box-shadow:0 20px 50px rgba(0,0,0,.2);
+    animation:popIn .3s ease;
+    position:relative;
+    overflow:hidden
+}
+
+@keyframes popIn {
+    0% {
+    transform:scale(0.7);
+    opacity:0
+}
+
+100% {
+    transform:scale(1);
+    opacity:1
+}
+
+}
+
+.pop-ico {
+    font-size:60px;
+    margin-bottom:10px;
+    animation:bounce 1s infinite alternate
+}
+
+@keyframes bounce {
+    from {
+    transform:translateY(0)
+}
+
+to {
+    transform:translateY(-8px)
+}
+
+}
+
+.pop-title {
+    font-size:16px;
+    color:#6b93bb;
+    font-weight:600
+}
+
+.pop-score {
+    font-size:46px;
+    font-weight:800;
+    color:#2f7fd4;
+    margin:5px 0 15px
+}
+
+.star {
+    position:absolute;
+    font-size:24px;
+    animation:flyStar 0.8s forwards linear;
+    pointer-events:none
+}
+
+@keyframes flyStar {
+    0% {
+    transform:translate(0,0) scale(0.5);
+    opacity:1
+}
+
+100% {
+    transform:translate(var(--tx),var(--ty)) scale(1.4);
+    opacity:0
+}
+
+}
+
+.admin-foot {
+    padding:16px;
+    text-align:center
+}
+
+.admin-title {
+    font-size:14px;
+    font-weight:700;
+    color:#6b93bb;
+    margin-bottom:10px
+}
+
+.admin-row {
+    display:flex;
+    gap:8px
+}
+
+.err {
+    color:#e3504a;
+    font-size:12.5px;
+    margin-top:7px;
+    min-height:16px
+}
+
+.copy {
+    margin-top:10px;
+    font-size:11.5px;
+    color:#93b2cc
+}
+
+.muted {
+    font-size:13px;
+    color:#6b93bb;
+    margin-bottom:10px
+}
+
+.qr-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+    margin-top:14px
+}
+
+.qr-item {
+    background:#fff;
+    border:1px solid #dceaf6;
+    border-radius:16px;
+    padding:10px;
+    text-align:center
+}
+
+.qr-item .n {
+    font-size:11.5px;
+    font-weight:700;
+    margin-top:6px;
+    line-height:1.25
+}
+
+.qr-item .c {
+    font-size:10px;
+    color:#8aa6bd
+}
+
+.vr {
+    background:#fff;
+    border-radius:18px;
+    padding:14px;
+    margin-top:12px;
+    border:1px solid #dceaf6
+}
+
+.hidden {
+    display:none!important
+}
+
+#toast {
+    position:fixed;
+    left:50%;
+    top:20px;
+    transform:translateX(-50%) translateY(-160px);
+    z-index:200;
+    background:rgba(23,64,110,.95);
+    color:#fff;
+    padding:13px 22px;
+    border-radius:999px;
+    font-size:14px;
+    font-weight:600;
+    transition:.35s;
+    max-width:90vw;
+    text-align:center;
+    pointer-events:none
+}
+
+#toast.show {
+    transform:translateX(-50%) translateY(0)
+}
+
+@media print {
+    body * {
+    visibility:hidden
+}
+
+#qrGrid,#qrGrid * {
+    visibility:visible
+}
+
+#qrGrid {
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    grid-template-columns:repeat(3,1fr)
+}
+
+.qr-item {
+    break-inside:avoid;
+    border:1px dashed #999
+}
+
+}
+
+.head-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.head-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.right-logo {
+    width: 100px;
+    height: 100px;
+    flex: 0 0 40px;
+    margin-left: auto;
+}
+
+.right-logo img {
+    width: 120%;
+    height: 120%;
+    object-fit: contain;
+    display: block;
+}
+
+
+.login-page {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #edf5ee;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 28px;
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 10px 35px #0002;
+}
+
+.login-logo {
+  font-size: 48px;
+  text-align: center;
+}
+
+.login-card h1 {
+  text-align: center;
+  color: #276b43;
+  margin: 10px 0;
+}
+
+.login-card p {
+  text-align: center;
+  color: #667;
+  margin-bottom: 20px;
+}
+
+.login-card label {
+  display: block;
+  margin: 14px 0 6px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccd8ce;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.login-card button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 10px;
+  background: #287447;
+  color: white;
+  font-size: 17px;
+}
+
+
+#registerPage {
+  overflow-y: auto;
+}
+
+#registerPage .login-card {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+#registerPage select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccd8ce;
+  border-radius: 10px;
+  font-size: 16px;
+  background: white;
+}
+
+#memberPage select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccd8ce;
+  border-radius: 10px;
+  font-size: 16px;
+  background: white;
+  color: #17406e;
+  font-family: inherit;
+}
+
+#registerPage button + button {
+  margin-top: 10px;
+}
+
+#registerPage #registerMessage {
+  margin-top: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+
+  </style>
+ </head>
+ <body>
+  <div id="jsflag">
+   ✅ ระบบพร้อมใช้งาน · เชื่อมต่อ Google Sheet แล้ว
+  </div>
+  <div id="errbox">
+  </div>
+  
+
+<!-- ===== แบบฟอร์มข้อมูลผู้เข้าร่วม (ไม่ใช้รหัสผ่าน) ===== -->
+<div id="memberPage" class="login-page">
+  <form class="login-card" id="memberForm" onsubmit="return memberStart(event)">
+    <div class="login-logo">🏛️</div>
+    <h1>MUSEUM POINT</h1>
+    <p>กรอกข้อมูลผู้เข้าร่วมเพื่อเริ่มสะสมคะแนน</p>
+
+    <label for="memberFullname">ชื่อ-นามสกุล</label>
+    <input id="memberFullname" type="text" maxlength="120"
+           autocomplete="name" placeholder="กรอกชื่อและนามสกุล" required>
+
+    <label for="memberAddress">ที่อยู่</label>
+    <input id="memberAddress" type="text" maxlength="250"
+           autocomplete="street-address" placeholder="กรอกที่อยู่" required>
+
+    <label for="memberAge">อายุ</label>
+    <input id="memberAge" type="number" min="1" max="120"
+           inputmode="numeric" placeholder="กรอกอายุ" required>
+
+    <label for="memberVisits">เคยเข้าชมพิพิธภัณฑ์กี่ครั้ง</label>
+    <select id="memberVisits" required>
+      <option value="">-- เลือกจำนวนครั้ง --</option>
+      <option value="ครั้งแรก">ครั้งแรก</option>
+      <option value="2-5 ครั้ง">2-5 ครั้ง</option>
+      <option value="6 ครั้งขึ้นไป">6 ครั้งขึ้นไป</option>
+    </select>
+
+    <label style="display:flex;gap:8px;align-items:flex-start;margin-top:14px;">
+      <input id="memberConsent" type="checkbox" required
+             style="width:20px;min-width:20px;margin-top:4px;">
+      <span>ข้าพเจ้ายินยอมให้ใช้ข้อมูลเพื่อการลงทะเบียนและบริหารจัดการคะแนนกิจกรรม</span>
+    </label>
+
+    <button id="memberSubmit" type="submit">
+      บันทึกข้อมูลและเข้าสู่เว็บไซต์
+    </button>
+    <p id="memberMessage" role="status" aria-live="polite"></p>
+    <p style="font-size:11px;margin:10px 0 0;color:#778;line-height:1.5;">
+      ระบบจะจดจำสมาชิกบนอุปกรณ์และเบราว์เซอร์นี้ เพื่อให้กลับมาใช้งานต่อได้โดยไม่ต้องกรอกข้อมูลซ้ำ
+    </p>
+  </form>
+</div>
+
+
+<div class="app" style="display:none;">
+    
+<header class="glass head">
+
+    <!-- โลโก้และข้อความ -->
+    <div class="head-top">
+
+        <div class="logo">
+            🏛️
+        </div>
+
+        <div class="head-text">
+            <div class="head-sub">
+                พิพิธภัณฑ์การเกษตรฯ
+            </div>
+
+            <h1 class="head-title">
+                MUSEUM POINT
+            </h1>
+
+            <div class="head-sub2">
+    งานมหกรรม “ภูมิพลังแผ่นดิน”
+
+    <div id="memberName" style="margin-top:6px;"></div>
+</div>
+
+</div>
+
+<div class="right-logo">
+    <img src="world-soil-day.png"
+         alt="โลโก้วันดินโลก">
+</div>
+
+    </div>
+
+    <!-- วันที่และเวลา อยู่ใน Header เดียวกัน -->
+    <div class="head-meta">
+        <span class="pill">
+            📅 4–6 ธันวาคม 2569
+        </span>
+
+        <span class="pill">
+            🕗 08.00 – 17.00 น.
+        </span>
+    </div>
+
+</header>
+
+   <!-- เนื้อหาส่วนอื่นของแอปอยู่ต่อจากตรงนี้ -->
+
+   <section class="glass card">
+    <div class="score-head">
+     <span class="label">
+      คะแนนสะสมของคุณ
+     </span>
+     <button class="chip" onclick="goPoints()">
+      📍 จุด ›
+     </button>
+    </div>
+    <div class="score-main">
+     <div class="score-num" id="scoreNum">
+      0
+     </div>
+     <div class="score-unit">
+      คะแนน
+     </div>
+    </div>
+    <div class="score-foot">
+     <span>
+      จำนวนจุดที่สแกนแล้ว
+     </span>
+     <span id="scanCount">
+      สแกนแล้ว 0 จุด
+     </span>
+    </div>
+    <div class="bar">
+     <div class="bar-fill" id="barFill">
+     </div>
+    </div>
+    <div class="score-mini">
+     <span>
+      ได้มาทั้งหมด
+      <b id="earned">
+       0
+      </b>
+     </span>
+     <span>
+      ใช้ไปแล้ว
+      <b id="spent">
+       0
+      </b>
+     </span>
+    </div>
+
+    <div style="margin-top:10px; padding:9px 12px; border-radius:12px; background:rgba(255,239,205,0.85); color:#805315; font-size:13px; font-weight:600; display:flex; align-items:center; gap:7px;">
+     <span>⚠️</span>
+     <span>แต้มหายโปรดติดต่อเจ้าหน้าที่</span>
+    </div>
+
+   </section>
+   <button class="scan-btn" onclick="startScan('checkin')">
+    <span class="scan-ico">
+     ▣
+    </span>
+    <span class="scan-txt">
+     <b>
+      สแกน QR Code เช็คอิน
+     </b>
+     <small>
+      กดเพื่อเปิดกล้องสแกนรับคะแนนตามจุด
+     </small>
+    </span>
+    <span class="scan-arrow">
+     ›
+    </span>
+   </button>
+
+
+
+<!-- ===== หน้าต่างแผนที่เต็มจอ พร้อมซูมด้วยนิ้ว ===== -->
+<div class="modal" id="mdMap">
+  <div class="sheet"
+       style="width:100vw;max-width:100vw;height:100vh;height:100dvh;
+       max-height:100vh;max-height:100dvh;margin:0;border-radius:0;
+       display:flex;flex-direction:column;overflow:hidden;">
+
+    <div class="sheet-head" style="flex:0 0 auto;padding:12px;">
+      <h3 style="font-size:20px;">
+        🗺️ แผนที่พิพิธภัณฑ์การเกษตร
+      </h3>
+      <button class="x"
+              style="width:50px;height:50px;font-size:26px;"
+              onclick="closeM('mdMap')">✕</button>
+    </div>
+
+    <div id="mapScroll"
+     style="flex:1;overflow:hidden;
+     background-image:url('background2.jpg');
+     background-size:cover;
+     background-position:center;
+     background-repeat:no-repeat;
+     display:flex;align-items:center;justify-content:center;
+     touch-action:none;padding:8px;">
+
+      <img id="mapImage"
+           src="Museum map.jpg"
+           alt="แผนที่พิพิธภัณฑ์การเกษตร"
+           draggable="false"
+           style="width:100%;height:auto;display:block;
+           flex-shrink:0;transform-origin:center center;
+           transform:translate(0px,0px) scale(1);
+           user-select:none;-webkit-user-drag:none;">
+
+    </div>
+
+    <div style="padding:12px;text-align:center;font-size:16px;">
+      ใช้สองนิ้วเพื่อขยายแผนที่
+      <br>
+      ใช้นิ้วลากเพื่อเลื่อนดูรายละเอียด
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ===== ปุ่มเปิดแผนที่พิพิธภัณฑ์ ===== -->
+<button class="scan-btn" onclick="openMap()"
+        style="background:linear-gradient(120deg,#B8E3B0,#E1F4D5);color:#315F38;">
+  <span class="scan-ico" style="background:#397B49;">
+    🗺️
+  </span>
+  <span class="scan-txt">
+    <b>แผนที่พิพิธภัณฑ์การเกษตร</b>
+    <small>กดเพื่อดูแผนที่และตำแหน่งกิจกรรม</small>
+  </span>
+  <span class="scan-arrow">›</span>
+</button>
+
+   <div class="glass tabs">
+    <button class="tab active" id="tb-points" onclick="switchTab('points')">
+     📍 จุดเช็คอิน
+    </button>
+    <button class="tab" id="tb-rewards" onclick="switchTab('rewards')">
+     🎁 แลกของรางวัล
+    </button>
+   </div>
+   <section id="tab-points" style="display:flex;flex-direction:column;gap:14px">
+    <div class="note glass">
+     <div style="font-size:26px">
+      🏪
+     </div>
+     <div>
+      <b>
+       ศูนย์แลกของที่ระลึก
+      </b>
+      <br/>
+      <small>
+       นำคะแนนที่สะสมได้มาแลกรับของรางวัลพิเศษ ณ บูธกิจกรรมหลัก
+      </small>
+     </div>
+    </div>
+    <div class="glass card">
+     <div class="sec-head">
+      <h3>
+       🗺️ รายการจุดเช็คอินทั้งหมด
+      </h3>
+      <span class="count" id="ptDone">
+       0/60
+      </span>
+     </div>
+     <div class="filter">
+      <button class="f active" id="f-all" onclick="setFilter('all')">
+       ทั้งหมด
+      </button>
+      <button class="f" id="f-todo" onclick="setFilter('todo')">
+       ยังไม่สแกน
+      </button>
+      <button class="f" id="f-done" onclick="setFilter('done')">
+       สแกนแล้ว
+      </button>
+     </div>
+     <div class="point-list" id="pointList">
+     </div>
+    </div>
+   </section>
+   <section id="tab-rewards" style="display:none;flex-direction:column;gap:14px">
+    <div class="glass card">
+     <div class="sec-head">
+      <h3>
+       🎁 ของรางวัล
+      </h3>
+      <span class="count" id="myBal">
+       0 คะแนน
+      </span>
+     </div>
+     <div class="reward-list" id="rewardList">
+     </div>
+    </div>
+    <div class="glass card">
+     <div class="sec-head">
+      <h3>
+       🎫 บัตรรับของรางวัลของฉัน
+      </h3>
+     </div>
+     <div id="ticketList">
+     </div>
+    </div>
+   </section>
+   <!-- พื้นที่ประชาสัมพันธ์ไฮไลท์งาน -->
+   
+   <footer class="glass admin-foot">
+    <div class="admin-title">
+     🔐 สำหรับเจ้าหน้าที่ (Admin)
+    </div>
+    <div class="admin-row">
+     <input id="adminPin" inputmode="numeric" placeholder="กรอกรหัสผ่าน" type="password"/>
+     <button id="btnLogin" onclick="adminLogin()">
+      เข้าสู่ระบบ
+     </button>
+    </div>
+    <div class="err" id="adminErr">
+    </div>
+    <div class="copy">
+     MUSEUM POINT · งานมหกรรม “ในความทรงจำ” 2569
+    </div>
+   </footer>
+  </div>
+  <div class="modal" id="mdScan">
+   <div class="sheet">
+    <div class="sheet-head">
+     <h3 id="scanTitle">
+      สแกน QR Code
+     </h3>
+     <button class="x" onclick="closeScan()">
+      ✕
+     </button>
+    </div>
+    <div id="reader">
+    </div>
+    <div class="scan-hint" id="scanHint">
+     หันกล้องไปที่ QR Code ประจำจุด
+    </div>
+    <div class="manual">
+     <input id="manualCode" placeholder="หรือกรอกรหัสลับประจำจุด"/>
+     <button onclick="useManual()">
+      ยืนยัน
+     </button>
+    </div>
+   </div>
+  </div>
+  <!-- Popup แสดงคะแนนกลางจอ -->
+  <div class="modal modal-center" id="mdPopup">
+   <div class="pop-card" id="popCard">
+    <div class="pop-ico">
+     🎉
+    </div>
+    <div class="pop-title" id="popName">
+     เช็คอินสำเร็จ!
+    </div>
+    <div class="pop-score" id="popPts">
+     +5 คะแนน
+    </div>
+    <button class="primary" onclick="closePopup()">
+     ตกลง
+    </button>
+   </div>
+  </div>
+  <div class="modal" id="mdSurvey">
+   <div class="sheet">
+    <div class="sheet-head">
+     <h3>
+      📝 แบบสอบถามก่อนรับของรางวัล
+     </h3>
+     <button class="x" onclick="closeM('mdSurvey')">
+      ✕
+     </button>
+    </div>
+    <form class="form" id="surveyForm" onsubmit="return submitSurvey(event)">
+     <label>
+      1. ชื่อ–นามสกุล
+      <i>
+       *
+      </i>
+      <input name="fullname" required=""/>
+     </label>
+     <label>
+      2. อายุ
+      <i>
+       *
+      </i>
+      <input max="120" min="1" name="age" required="" type="number"/>
+     </label>
+     <label>
+      3. ที่อยู่ / โซนที่อยู่อาศัย
+      <i>
+       *
+      </i>
+      <input name="address" required=""/>
+     </label>
+     <fieldset>
+      <legend>
+       4. การเดินทาง
+       <i>
+        *
+       </i>
+      </legend>
+      <label class="r">
+       <input name="travel" required="" type="radio" value="รถส่วนตัว"/>
+       <span>
+        รถส่วนตัว
+       </span>
+      </label>
+      <label class="r">
+       <input name="travel" type="radio" value="รถสาธารณะ"/>
+       <span>
+        รถสาธารณะ
+       </span>
+      </label>
+     </fieldset>
+     <fieldset>
+      <legend>
+       5. หากมีรถรับ–ส่ง ฟิวเจอร์รังสิต – พิพิธภัณฑ์ จะทำให้ตัดสินใจมาง่ายขึ้นหรือไม่
+       <i>
+        *
+       </i>
+      </legend>
+      <label class="r">
+       <input name="shuttle" required="" type="radio" value="ไม่มีผลต่อการตัดสินใจ"/>
+       <span>
+        ไม่มีผลต่อการตัดสินใจ
+       </span>
+      </label>
+      <label class="r">
+       <input name="shuttle" type="radio" value="มีผลต่อการตัดสินใจ"/>
+       <span>
+        มีผลต่อการตัดสินใจ
+       </span>
+      </label>
+     </fieldset>
+     <fieldset>
+      <legend>
+       6. เคยมาเที่ยวพิพิธภัณฑ์การเกษตรฯ กี่ครั้ง
+       <i>
+        *
+       </i>
+      </legend>
+      <label class="r">
+       <input name="visits" required="" type="radio" value="ครั้งแรก"/>
+       <span>
+        ครั้งแรก
+       </span>
+      </label>
+      <label class="r">
+       <input name="visits" type="radio" value="2-5 ครั้ง"/>
+       <span>
+        2–5 ครั้ง
+       </span>
+      </label>
+      <label class="r">
+       <input name="visits" type="radio" value="6 ครั้งขึ้นไป"/>
+       <span>
+        6 ครั้งขึ้นไป
+       </span>
+      </label>
+     </fieldset>
+     <fieldset>
+      <legend>
+       7. ความพึงพอใจต่อกิจกรรมนี้
+       <i>
+        *
+       </i>
+      </legend>
+      <div class="sat" id="satBox">
+      </div>
+     </fieldset>
+     <label>
+      8. ข้อเสนอแนะ
+      <textarea name="suggest" placeholder="(ไม่บังคับ)" rows="3"></textarea>
+     </label>
+     <button class="primary" type="submit">
+      ส่งคำตอบ &amp; ยืนยันการแลกของรางวัล
+     </button>
+    </form>
+   </div>
+  </div>
+  <div class="modal" id="mdTicket">
+   <div class="sheet center">
+    <div class="sheet-head">
+     <h3>
+      🎫 บัตรรับของรางวัล
+     </h3>
+     <button class="x" onclick="closeTicket()">
+      ✕
+     </button>
+    </div>
+    <div id="ticketBody">
+    </div>
+   </div>
+  </div>
+  <div class="modal" id="mdAdmin">
+   <div class="sheet">
+    <div class="sheet-head">
+     <h3>
+      🛠️ ระบบเจ้าหน้าที่
+     </h3>
+     <button class="x" onclick="closeAdmin()">
+      ✕
+     </button>
+    </div>
+    <div class="tabs inner">
+     <button class="tab active" id="at-verify" onclick="switchAdmin('verify')">
+      ✅ ยืนยันรับของ
+     </button>
+     <button class="tab" id="at-gen" onclick="switchAdmin('gen')">
+      🖨️ สร้าง QR
+     </button>
+     <button class="tab" id="at-log" onclick="switchAdmin('log')">
+      📋 ประวัติ
+     </button>
+     <button class="tab" id="at-stock" onclick="switchAdmin('stock')">
+  📦 จัดการสต็อก
+</button>
+    </div>
+    <div id="atab-verify">
+     <p class="muted">
+      สแกนบัตรรับของรางวัลของผู้ร่วมสนุก เพื่อยืนยันการรับของที่ระลึก
+     </p>
+     <button class="primary" onclick="startScan('admin')">
+      📷 เปิดกล้องสแกนบัตร
+     </button>
+     <div id="verifyResult">
+     </div>
+    </div>
+    <div class="hidden" id="atab-gen">
+     <p class="muted">
+      กดพิมพ์เพื่อออกใบ QR ติดตามจุดต่าง ๆ ทั้ง 40 จุด
+     </p>
+     <button class="primary" onclick="window.print()">
+      🖨️ พิมพ์ QR ทั้งหมด
+     </button>
+     <div class="qr-grid" id="qrGrid">
+     </div>
+    
+</div>
+
+<div class="hidden" id="atab-log">
+  <div id="adminLog">
+  </div>
+</div>
+
+<div class="hidden" id="atab-stock">
+  <p class="muted">
+    📦 จัดการสต็อกรางวัล
+  </p>
+  <div id="adminStock">
+  </div>
+</div>
+
+</div>
+</div>
+<div id="toast">
+</div>
+
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js">
+    
+  </script>
+
+<script>
+
+  window.onerror=function(m,s,l){
+    if(l>0){
+      var b=g('errbox');
+      b.style.display='block';
+      b.textContent='⚠️ แจ้งเตือน: '+m;
+    }
+  };
+
+  
+
+/* ===== ระบบซูมแผนที่ตามตำแหน่งนิ้ว ===== */
+
+var mapScale = 1;
+var mapX = 0;
+var mapY = 0;
+
+var mapPinchStartDistance = 0;
+var mapPinchStartScale = 1;
+
+var mapAnchorX = 0;
+var mapAnchorY = 0;
+var mapBaseLeft = 0;
+var mapBaseTop = 0;
+
+var mapStartX = 0;
+var mapStartY = 0;
+var mapStartPanX = 0;
+var mapStartPanY = 0;
+
+var mapTouchReady = false;
+
+function applyMapTransform(){
+  var img = document.getElementById("mapImage");
+  if(!img) return;
+
+  img.style.transformOrigin = "0 0";
+
+  img.style.transform =
+    "translate(" + mapX + "px," + mapY + "px) scale(" + mapScale + ")";
+}
+
+function mapDistance(a,b){
+  var dx = a.clientX - b.clientX;
+  var dy = a.clientY - b.clientY;
+  return Math.sqrt(dx*dx + dy*dy);
+}
+
+function setupMapTouch(){
+  var area = document.getElementById("mapScroll");
+
+  if(!area || mapTouchReady) return;
+
+  mapTouchReady = true;
+
+  area.addEventListener("touchstart",function(e){
+
+    if(e.touches.length === 2){
+      e.preventDefault();
+
+      var rect = area.getBoundingClientRect();
+      var img = document.getElementById("mapImage");
+      var imgRect = img.getBoundingClientRect();
+
+      var midX = (e.touches[0].clientX +
+                  e.touches[1].clientX) / 2 - rect.left;
+
+      var midY = (e.touches[0].clientY +
+                  e.touches[1].clientY) / 2 - rect.top;
+
+      mapBaseLeft = imgRect.left - rect.left - mapX;
+      mapBaseTop = imgRect.top - rect.top - mapY;
+
+      mapPinchStartDistance =
+        mapDistance(e.touches[0],e.touches[1]);
+
+      mapPinchStartScale = mapScale;
+
+      // จำตำแหน่งใต้ปลายนิ้ว
+      mapAnchorX =
+        (midX - mapBaseLeft - mapX) / mapScale;
+
+      mapAnchorY =
+        (midY - mapBaseTop - mapY) / mapScale;
+    }
+
+    if(e.touches.length === 1){
+      mapStartX = e.touches[0].clientX;
+      mapStartY = e.touches[0].clientY;
+
+      mapStartPanX = mapX;
+      mapStartPanY = mapY;
+    }
+
+  },{passive:false});
+
+  area.addEventListener("touchmove",function(e){
+
+    if(e.touches.length === 2 && mapPinchStartDistance > 0){
+      e.preventDefault();
+
+      var rect = area.getBoundingClientRect();
+
+      var midX = (e.touches[0].clientX +
+                  e.touches[1].clientX) / 2 - rect.left;
+
+      var midY = (e.touches[0].clientY +
+                  e.touches[1].clientY) / 2 - rect.top;
+
+      var distance =
+        mapDistance(e.touches[0],e.touches[1]);
+
+      mapScale = Math.max(1,Math.min(4,
+        mapPinchStartScale *
+        distance / mapPinchStartDistance
+      ));
+
+      // ซูมตามตำแหน่งระหว่างนิ้วทั้งสอง
+      mapX = midX - mapBaseLeft - mapAnchorX * mapScale;
+      mapY = midY - mapBaseTop - mapAnchorY * mapScale;
+
+      if(mapScale <= 1){
+        mapScale = 1;
+        mapX = 0;
+        mapY = 0;
+      }
+
+      applyMapTransform();
+    }
+
+    else if(e.touches.length === 1 && mapScale > 1){
+      e.preventDefault();
+
+      mapX = mapStartPanX +
+             e.touches[0].clientX - mapStartX;
+
+      mapY = mapStartPanY +
+             e.touches[0].clientY - mapStartY;
+
+      applyMapTransform();
+    }
+
+  },{passive:false});
+
+  area.addEventListener("touchend",function(e){
+
+    if(e.touches.length === 1){
+      mapStartX = e.touches[0].clientX;
+      mapStartY = e.touches[0].clientY;
+
+      mapStartPanX = mapX;
+      mapStartPanY = mapY;
+    }
+
+    if(e.touches.length === 0){
+      mapPinchStartDistance = 0;
+    }
+
+  },{passive:false});
+}
+
+function openMap(){
+  mapScale = 1;
+  mapX = 0;
+  mapY = 0;
+
+  setupMapTouch();
+  applyMapTransform();
+
+  openM("mdMap");
+}
+
+
+var CONFIG={
+  GAS_URL:"https://script.google.com/macros/s/AKfycbwT6B_1Gg0iH1bjWLFSbnI3J76DzEyW71actOGCTNY2ODFpcGCUNyBrsVsiPd3KXJsD/exec",
+  ADMIN_PIN:"1669", PP:"MSP69-", PT:"MSP69T|"
+};
+
+var NAMES=["จุดแลกของรางวัล Meseum point","ตลาดต้นไม้นานาพันธุ์ 1","ตลาดต้นไม้นานาพันธุ์ 2","ตลาดต้นไม้นานาพันธุ์ 3","ตลาดต้นไม้นานาพันธุ์ 4","นิทรรศการ เส้นทางเกลือ พิพิธภัณฑ์ในหลวงรักเรา","นิทรรศการ น้ำ คือ ชีวิต พิพิธภัณฑ์ในหลวงรักเรา","นิทรรศการ ตลาดเงินทวี พิพิธภัณฑ์ในหลวงรักเรา ชั้น 2","เข้าร่วมการอบรม Workshop หน่วยงาน (เปิดเป็นรอบเท่านั้น)","นิทรรศการหน่วยงาน กรมส่งเสริมการเกษตร","นิทรรศการหน่วยงาน กรมวิชาการเกษตร","นิทรรศการหน่วยงาน กรมการข้าว","นิทรรศการหน่วยงาน กรมประมง","นิทรรศการหน่วยงาน สถาบันวิจัยและพัฒนาพื้นที่สูง (องค์การมหาชน) ","นิทรรศการหน่วยงาน สถาบันมาตรวิทยาแห่งชาติ","นิทรรศการหน่วยงาน องค์การส่งเสริมกิจการโคนมแห่งประเทศไทย","นิทรรศการหน่วยงาน กรมปศุสัตว์","นิทรรศการหน่วยงาน สำนักงานการปฏิรูปที่ดินเพื่อเกษตรกรรม (ส.ป.ก.)","นิทรรศการหน่วยงาน กรมพัฒนาที่ดิน","นิทรรศการหน่วยงาน  นิทรรศการอนุรักษ์ดิน อนุรักษ์ป่าชายเลนลุ่มน้ำเวฬ จ.จันทบุรี","นิทรรศการ ภูมิพลังแผ่นดิน แนวพระราชดำริการพัฒนา นำพาปวงประชาสุขสมดุล","บริเวณจุดประกวดภาพถ่าย ภูมิพลังแผ่นดิน","นิทรรศการ โครงการประกวดนวัตกรรมเกษตรฯ ฐาน 1","นิทรรศการ โครงการประกวดนวัตกรรมเกษตรฯ ฐาน 2","นิทรรศการ โครงการประกวดนวัตกรรมเกษตรฯ ฐาน 3","นิทรรศการ โครงการประกวดนวัตกรรมเกษตรฯ ฐาน 4","นิทรรศการ โครงการประกวดนวัตกรรมเกษตรฯ ฐาน 5","นิทรรศการเครือข่าย พกฉ. ฟื้นฟูสภาพดิน ปรับปรุงดินที่เสื่อมโทรม","นิทรรศการเครือข่าย พกฉ. พืชบำรุงดิน พันธุ์พืชที่เหมาะสมกับสภาพดิน","นิทรรศการ เกษตรพอเพียงเมือง เทคนิคการเกษตรบนพื้นปูน และภาชนะต่าง ๆ","นิทรรศการเครือข่าย พกฉ. จัดการผลผลิต พืชสมุนไพร อาหาร และผลิตภัณฑ์","นิทรรศการเครือข่าย พกฉ. จุลินทรีย์บำรุงดิน","นิทรรศการเครือข่าย พกฉ. บุคคลต้นแบบผู้น้อมนำเศรษฐกิจพอเพียง","นิทรรศการเครือข่าย พกฉ.ศูนย์คุณธรรม","นิทรรศการเครือข่าย พกฉ. พระอัจฉริยภาพด้านการจัดการดิน","จุดถวายความอาลัย สมเด็จพระบรมราชชนนีพันปีหลวง อาคาร 1","ร่วมกิจกรรม แชะ โชว์ นิทรรศการ “มหัศจรรย์ดินดาน : จากป่าเสื่อมโทรม สู่ความอุดมสมบูรณ์” ด้านหลัง อาคาร 1","ทำแบบสอบถามความพึงพอใจ นิทรรศการ “มหัศจรรย์ดินดาน : จากป่าเสื่อมโทรม สู่ความอุดมสมบูรณ์” ด้านหลัง อาคาร 2","บริเวณ กิจกรรมหล่อเหรียญพระบรมรูปปั้น","นิทรรศการ “คู่พระบารมี สถิตที่กลางใจ” อาคาร 2","เข้าชมภาพยนตร์ 3 มิติ (เปิดเป็นรอบเท่านั้นและจำนวนจำกัด)","เข้าชมนิทรรศการ วิถีเกษตรของพ่อ พิพิธภัณฑ์ในหลวงรักเรา","เข้าชมภาพยนตร์ 5 มิติ โซนเกษตรอนาคต (เปิดเป็นรอบเท่านั้นและจำนวนจำกัด)","ทำแบบสอบถามหลังการเข้าชม ภาพยนตร์ 5 มิติ โซนเกษตรอนาคต (เปิดเป็นรอบเท่านั้นและจำนวนจำกัด)","เข้าชมนิทรรศการศิลปะ ในหลวงของปวงชน อาคาร 5 ชั้น 3","เข้าชม พิพิธภัณฑ์มหัศจรรย์พันธุกรรม อาคาร 3","หน้าห้อง การอบรมเชิงปฏิบัติการ อาคาร 3","เกมงานวัด เวทีอาคาร 3","แชะ แชร์ นิทรรศการภายในพิพิธภัณฑ์ป่าดงพงไพร อาคาร 4","เล่นเกม AR ในพิพิธภัณฑ์ป่าดงพงไพร อาคาร 4","ป่ากลางวัน พิพิธภัณฑ์ป่าดงพงไพร อาคาร 4","เข้าชม พิพิธภัณฑ์เกษตรคือชีวิต อาคาร 9","สมัครสมาชิก ห้องสมุด พิพิธภัณฑ์เกษตรคือชีวิต อาคาร 9","เข้าชม พิพิธภัณฑ์วิถีเกษตรไทย อาคาร 8","เข้าชม พิพิธภัณฑ์ดินดล อาคาร 7","เข้าชม ฐานเรียนรู้พืชบำรุงดิน ด้านหน้าอาคาร 7","เข้าชมนิทรรศการ นักล่าแห่งหลุมดิน Antlion ด้านหน้าอาคาร 7","จุดจำหน่ายหนังสือองค์ความรู้ อาคาร 2","หน้าห้องอบรมวิชาของแผ่นดิน อาคาร 2","เข้าชมรถโมบาย","เที่ยวตลาดเศรษฐกิจพอเพียง - โซนนวดผ่อนคลาย อาคาร 4","เที่ยวตลาดเศรษฐกิจพอเพียง - เวทีอาคาร 3","เที่ยวตลาดเศรษฐกิจพอเพียง - โซนร้านอาหาร ฝั่งอาคาร 2","ฐานต้นไม้แห่งการเรียนรู้ - พรรณไม้ให้สี","ฐานต้นไม้แห่งการเรียนรู้ - ผักพื้นบ้าน อาหารแทนยา ","ฐานต้นไม้แห่งการเรียนรู้ - สมุนไพรในชีวิตประจำวัน","ฐานต้นไม้แห่งการเรียนรู้ - สมุนไพรพื้นบ้าน","ฐานต้นไม้แห่งการเรียนรู้ - จักรยานสูบน้ำ","แบบสอบถามความพึงพอใจต่อการจัดงาน"];
+
+// สร้างรหัสลับสุ่มเฉพาะจุด ป้องกันการเดา (แต่ระบบจำแนกอัตโนมัติ)
+var SECRETS = ["K9m#8X","p2L$7q","R4w!9N","b6H%2v","t1Y&5m","f8C*3x","D3j(6z","m7P)4k","V9s#1w","q5L$8r","x2N!6t","H4v%9m","J8b&2p","k1X*7q","L6m(3n","Z9c)5v","w3R#1x","n8H$4k","y2T!9m","c5V%6p","b7N&8x","v1M*2q","m4K(3t","x9L#5r","z6J$1n","h3P!7v","n2R%4m","k8X&9x","p5C*1q","m1V(6t","t7N#3k","r4H$8m","q9Z!2p","x3L%5v","n6K&1x","b2M*7q","h8P(4t","z1R#9m","v5N$2k","m9X!6v"];
+
+
+/* ===== โหลดรายการจุดและคะแนนใหม่จาก Code.gs ===== */
+
+var POINTS = [];
+
+function loadPointList_(){
+
+  gasGet({action:"pointList"}, function(res){
+
+    if(
+      !res ||
+      !res.ok ||
+      !Array.isArray(res.points) ||
+      res.points.length !== 69
+    ){
+      console.error("โหลดรายการจุดไม่สำเร็จ:", res);
+      toast("โหลดรายการกิจกรรม 69 จุดไม่สำเร็จ");
+      return;
+    }
+
+    POINTS = res.points.map(function(p){
+      return {
+        id: String(p.id),
+        no: Number(p.no),
+        name: String(p.name),
+        pts: Number(p.pts)
+      };
+    });
+
+    console.log("โหลดรายการกิจกรรมสำเร็จ:", POINTS.length);
+
+    render();
+  });
+}
+
+
+
+
+var REWARDS = [
+  {
+    id: "water",
+    name: "น้ำเปล่า",
+    cost: 100,
+    stock: 0,
+    ico: "💧",
+    bg: "linear-gradient(145deg,#d9f2ff,#80c8f5)"
+  },
+  {
+    id: "sticker",
+    name: "สติ๊กเกอร์",
+    cost: 200,
+    stock: 0,
+    ico: "🌱",
+    bg: "linear-gradient(145deg,#e5f7dc,#a8d98d)"
+  },
+  {
+    id: "pointbook",
+    name: "สมุดสะสมแต้ม",
+    cost: 300,
+    stock: 0,
+    ico: "📒",
+    bg: "linear-gradient(145deg,#fff0bd,#f3ce78)"
+  },
+  {
+    id: "treepen",
+    name: "ปากกาฐานต้นไม้",
+    cost: 400,
+    stock: 0,
+    ico: "🖊️",
+    bg: "linear-gradient(145deg,#e2e8ff,#a6b5f5)"
+  },
+  {
+    id: "pencilcase",
+    name: "กระเป๋าดินสอ",
+    cost: 500,
+    stock: 0,
+    ico: "✏️",
+    bg: "linear-gradient(145deg,#ffe1df,#f4aaa5)"
+  },
+  {
+    id: "mahadoo",
+    name: "กระเป๋ามหาดดู้",
+    cost: 600,
+    stock: 0,
+    ico: "🎒",
+    bg: "linear-gradient(145deg,#f1e2ff,#c5a1ec)"
+  },
+  {
+    id: "handfan",
+    name: "พัดลมมือถือ",
+    cost: 700,
+    stock: 0,
+    ico: "🪭",
+    bg: "linear-gradient(145deg,#d9f7f0,#8bd9c6)"
+  },
+  {
+    id: "popup",
+    name: "Pop Up",
+    cost: 800,
+    stock: 0,
+    ico: "🎁",
+    bg: "linear-gradient(145deg,#ffe3f1,#efadd0)"
+  },
+  {
+    id: "coolbottle",
+    name: "กระบอกเก็บความเย็น",
+    cost: 1000,
+    stock: 0,
+    ico: "🧊",
+    bg: "linear-gradient(145deg,#d9f2ff,#9bbfe5)"
+  }
+];
+
+
+var S;
+try{S=JSON.parse(localStorage.getItem("msp69"));}catch(e){S=null;}
+if(!S){S={uid:"U"+Date.now().toString(36).toUpperCase(),scanned:[],tickets:[],survey:null,spent:0};}
+if(!S.pending){S.pending=[];}
+if(S.uid === "MPF9D86A2F16"){
+  S.spent = 0;
+  save();
+}
+
+function save(){try{localStorage.setItem("msp69",JSON.stringify(S));}catch(e){}}
+function g(id){return document.getElementById(id);}
+function earned(){var t=0;for(var i=0;i<S.scanned.length;i++)t+=S.scanned[i].pts;return t;}
+/* ===== คะแนนคงเหลือจาก Google Sheets ===== */
+function balance(){
+
+  if (CURRENT_MEMBER && CURRENT_MEMBER.uid) {
+    return Math.max(
+      0,
+      Number(CURRENT_MEMBER.points) || 0
+    );
+  }
+
+  return 0;
+}
+
+function toast(m){var t=g("toast");t.textContent=m;t.className="show";clearTimeout(t._);t._=setTimeout(function(){t.className="";},3000);}
+function openM(id){g(id).className="modal show";}
+function closeM(id){g(id).className="modal";}
+function goPoints(){g("pointList").scrollIntoView({behavior:"smooth"});}
+
+/* ===== เสียงเหรียญ & เอฟเฟกต์ดาวกระจาย ===== */
+function playCoinSound(){
+  try{
+    var ctx = new (window.AudioContext || window.webkitAudioContext)();
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(987.77, ctx.currentTime);
+    osc.frequency.setValueAtTime(1318.51, ctx.currentTime + 0.08);
+    gain.gain.setValueAtTime(0.3, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.4);
+  }catch(e){}
+}
+
+function triggerStars(){
+  var card = g("popCard");
+  for(var i=0; i<12; i++){
+    var star = document.createElement("div");
+    star.className = "star";
+    star.innerHTML = "⭐";
+    var angle = Math.random() * Math.PI * 2;
+    var dist = 80 + Math.random() * 80;
+    star.style.setProperty("--tx", Math.cos(angle)*dist + "px");
+    star.style.setProperty("--ty", Math.sin(angle)*dist + "px");
+    star.style.left = "50%"; star.style.top = "40%";
+    card.appendChild(star);
+    setTimeout(function(s){ s.remove(); }, 800, star);
+  }
+}
+
+function showPopup(name, pts){
+  playCoinSound();
+  g("popName").textContent = name;
+  g("popPts").textContent = "+" + pts + " คะแนน";
+  openM("mdPopup");
+  triggerStars();
+}
+function closePopup(){ closeM("mdPopup"); }
+
+/* ===== ส่งข้อมูลผ่าน iframe ===== */
+function sendToBeacon(d,onSuccess){
+  if(!CONFIG.GAS_URL)return;
+  var iframeName="gas_iframe_"+Date.now();
+  var iframe=document.createElement("iframe");
+  iframe.name=iframeName;iframe.style.display="none";
+  document.body.appendChild(iframe);
+  var form=document.createElement("form");
+  form.method="POST";form.action=CONFIG.GAS_URL;form.target=iframeName;
+  var input=document.createElement("input");
+  input.type="hidden";input.name="data";input.value=JSON.stringify(d);
+  form.appendChild(input);
+  document.body.appendChild(form);
+  form.submit();
+  setTimeout(function(){
+    try{document.body.removeChild(form);document.body.removeChild(iframe);}catch(e){}
+    onSuccess&&onSuccess();
+  },1500);
+}
+
+
+/* ===== ส่ง QR ไปตรวจสอบและรับผลจาก GAS ===== */
+
+function sendScanRequest(d, callback){
+
+  if(!CONFIG.GAS_URL){
+    callback({ok:false,error:"ไม่พบ GAS URL"});
+    return;
+  }
+
+  var iframeName = "gas_scan_" +
+    Date.now() + "_" + Math.floor(Math.random()*10000);
+
+  var iframe = document.createElement("iframe");
+  iframe.name = iframeName;
+  iframe.style.display = "none";
+  document.body.appendChild(iframe);
+
+  var form = document.createElement("form");
+  form.method = "POST";
+  form.action = CONFIG.GAS_URL;
+  form.target = iframeName;
+  form.style.display = "none";
+
+  var input = document.createElement("input");
+  input.type = "hidden";
+  input.name = "data";
+  input.value = JSON.stringify(d);
+
+  form.appendChild(input);
+  document.body.appendChild(form);
+
+  var finished = false;
+  var timer = null;
+
+  function cleanup(){
+    if(timer) clearTimeout(timer);
+
+    window.removeEventListener("message", receiveResult);
+
+    try{
+      document.body.removeChild(form);
+      document.body.removeChild(iframe);
+    }catch(e){}
+  }
+
+  function finish(result){
+    if(finished) return;
+    finished = true;
+    cleanup();
+    if(callback) callback(result);
+  }
+
+  function receiveResult(event){
+
+    var packet = event.data;
+
+    if(!packet || packet.type !== "msp-scan") return;
+
+    if(!packet.result ||
+       typeof packet.result.ok !== "boolean") return;
+
+    finish(packet.result);
+  }
+
+  window.addEventListener("message", receiveResult);
+
+  timer = setTimeout(function(){
+    finish({
+      ok:false,
+      error:"ไม่ได้รับคำตอบจากระบบ กรุณาตรวจสอบอินเทอร์เน็ต"
+    });
+  },20000);
+
+  try{
+    form.submit();
+  }catch(err){
+    finish({
+      ok:false,
+      error:String(err)
+    });
+  }
+}
+
+
+/* ===== ขอ QR ใหม่จาก GAS โดยตรวจ PIN เจ้าหน้าที่ ===== */
+
+function sendStaffPointQrs(pin, callback){
+
+  if(!CONFIG.GAS_URL){
+    callback({ok:false,error:"ไม่พบ GAS URL"});
+    return;
+  }
+
+  var iframeName = "staff_qr_" + Date.now();
+
+  var iframe = document.createElement("iframe");
+  iframe.name = iframeName;
+  iframe.style.display = "none";
+  document.body.appendChild(iframe);
+
+  var form = document.createElement("form");
+  form.method = "POST";
+  form.action = CONFIG.GAS_URL;
+  form.target = iframeName;
+  form.style.display = "none";
+
+  var input = document.createElement("input");
+  input.type = "hidden";
+  input.name = "data";
+  input.value = JSON.stringify({
+    action: "staffPointQrs",
+    pin: String(pin || "")
+  });
+
+  form.appendChild(input);
+  document.body.appendChild(form);
+
+  var finished = false;
+  var timer;
+
+  function cleanup(){
+    clearTimeout(timer);
+    window.removeEventListener("message", receiveResult);
+
+    try{
+      document.body.removeChild(form);
+      document.body.removeChild(iframe);
+    }catch(e){}
+  }
+
+  function finish(result){
+    if(finished) return;
+    finished = true;
+    cleanup();
+    if(callback) callback(result);
+  }
+
+  function receiveResult(event){
+
+    var packet = event.data;
+
+    if(!packet || packet.type !== "msp-point-qrs") return;
+    if(!packet.result) return;
+
+    finish(packet.result);
+  }
+
+  window.addEventListener("message", receiveResult);
+
+  timer = setTimeout(function(){
+    finish({
+      ok:false,
+      error:"ไม่ได้รับคำตอบจากระบบเจ้าหน้าที่"
+    });
+  },20000);
+
+  form.submit();
+}
+
+
+/* ===== [ADD] อ่านสถานะจาก GAS แบบ JSONP ===== */
+function gasGet(params,cb){
+  if(!CONFIG.GAS_URL){cb&&cb(null);return;}
+  var cbName="gascb_"+Date.now()+"_"+Math.floor(Math.random()*10000);
+  var done=false,sc;
+  function cleanup(){try{document.body.removeChild(sc);}catch(e){}try{delete window[cbName];}catch(e){window[cbName]=null;}}
+  window[cbName]=function(res){
+  console.log("JSONP CALLBACK RECEIVED:", cbName);
+  console.log("JSONP DATA:", res);
+
+  if(done)return;
+  done=true;
+  cleanup();
+  cb&&cb(res);
+};
+  var qs=[];
+  for(var k in params)qs.push(encodeURIComponent(k)+"="+encodeURIComponent(params[k]));
+  qs.push("callback="+cbName);
+  sc=document.createElement("script");
+sc.src=CONFIG.GAS_URL+"?"+qs.join("&");
+
+console.log("GAS URL:", CONFIG.GAS_URL);
+console.log("JSONP URL:", sc.src);
+
+sc.onerror=function(){
+  console.error("JSONP SCRIPT LOAD ERROR:", sc.src);
+  if(!done){
+    done=true;
+    cleanup();
+    cb&&cb(null);
+  }
+};
+  document.body.appendChild(sc);
+  setTimeout(function(){
+  if(!done){
+    console.error("JSONP TIMEOUT:", sc.src);
+    done=true;
+    cleanup();
+    cb&&cb(null);
+  }
+},9000);
+}
+
+// รับข้อมูลคลังรางวัลจาก Google Apps Script
+function loadRewardStockFrame_(silent) {
+  var iframe = document.createElement("iframe");
+  console.log("เริ่มโหลดคลังรางวัลผ่าน iframe");
+  iframe.style.display = "none";
+  iframe.name = "rewardStockFrame_" + Date.now();
+
+  var finished = false;
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    window.removeEventListener("message", receive);
+    try {
+      document.body.removeChild(iframe);
+    } catch (e) {}
+  }
+
+  function receive(event) {
+    console.log("ทดสอบรับข้อความ:", event.origin, event.data);
+    
+    var packet = event.data;
+    console.log("ได้รับข้อความจาก iframe:", event.origin, packet);
+
+    if (!packet || packet.type !== "msp-rewards") return;
+
+    finish();
+
+    var res = packet.result;
+    console.log("ผลตอบกลับ:", res);
+    console.log("รางวัลจาก Google Sheets:", res && res.rewards);
+    console.log("รางวัลในหน้าเว็บ:", REWARDS);
+
+    if (!res || !res.ok || !Array.isArray(res.rewards)) {
+      if (!silent) toast("โหลดคลังของรางวัลไม่ได้");
+      return;
+    }
+
+    for (var i = 0; i < res.rewards.length; i++) {
+      var item = res.rewards[i];
+      var key = String(item.rewardId || "").trim().toLowerCase();
+
+      for (var j = 0; j < REWARDS.length; j++) {
+        var local = REWARDS[j];
+
+        if (local.id.toLowerCase() === key) {
+          local.stock = Math.max(0, Number(item.stock) || 0);
+          local.active = item.active === true ||
+            String(item.active).toUpperCase() === "TRUE";
+          local.cost = Number(item.cost) || local.cost;
+          break;
+        }
+      }
+    }
+
+    renderRewards();
+
+    if (!silent) toast("อัปเดตคลังของรางวัลเรียบร้อย");
+  }
+
+  window.addEventListener("message", receive);
+
+  iframe.name = "rewardStockTarget";
+  document.body.appendChild(iframe);
+
+  iframe.src = CONFIG.GAS_URL + "?action=rewardStockFrame&t=" + Date.now();
+  console.log("กำลังเรียก:", iframe.src);
+
+  setTimeout(function() {
+    if (!finished) {
+      finish();
+      if (!silent) toast("หมดเวลารอข้อมูลคลังรางวัล");
+    }
+  }, 15000);
+}
+
+
+/* ===== โหลดสต็อกของรางวัลจาก Google Sheets ===== */
+function loadRewardStock_(silent) {
+
+  gasGet({action:"rewards"}, function(res) {
+    console.log("STOCK FROM GOOGLE SHEETS:", res);
+
+    if (!res || !res.ok || !Array.isArray(res.rewards)) {
+      if (!silent) {
+        toast("โหลดคลังของรางวัลไม่ได้");
+      }
+      return;
+    }
+
+    for (var i = 0; i < res.rewards.length; i++) {
+      var item = res.rewards[i];
+
+      var rewardKey =
+        String(item.rewardId || "").trim().toLowerCase();
+
+      for (var j = 0; j < REWARDS.length; j++) {
+        var local = REWARDS[j];
+
+        if (local.id.toLowerCase() === rewardKey) {
+          local.stock = Math.max(0, Number(item.stock) || 0);
+
+          local.active =
+            item.active === true ||
+            String(item.active).toUpperCase() === "TRUE";
+
+          local.cost = Number(item.cost) || local.cost;
+
+          break;
+        }
+      }
+    }
+
+    renderRewards();
+    renderAdminStock();
+
+    if (!silent) {
+      toast("อัปเดตคลังของรางวัลเรียบร้อย");
+    }
+
+  });
+}
+
+
+/* ===== แสดงสต็อกในหน้าเจ้าหน้าที่ ===== */
+function renderAdminStock() {
+  var box = g("adminStock");
+  if (!box) return;
+
+  var h = "";
+
+  for (var i = 0; i < REWARDS.length; i++) {
+    var r = REWARDS[i];
+
+    h +=
+      '<div class="rw" style="margin-bottom:12px;">' +
+        '<div class="rw-info">' +
+          '<b>' + r.name + '</b>' +
+          '<small>ใช้ ' + r.cost + ' คะแนน</small>' +
+          '<small>คงเหลือ ' + (Number(r.stock) || 0) + ' ชิ้น</small>' +
+        '</div>' +
+        '<button type="button" onclick="changeRewardStock(\'' + r.id + '\',1)">＋</button>' +
+        '<button type="button" onclick="changeRewardStock(\'' + r.id + '\',-1)">－</button>' +
+      '</div>';
+  }
+
+  box.innerHTML = h;
+}
+
+
+/* ===== [ADD] ค้นบันทึกการจ่ายของในเครื่องแอดมิน (กันซ้ำแบบออฟไลน์) ===== */
+function findGiven(code){
+  for(var i=0;i<LOG.length;i++)if(LOG[i].code===code)return LOG[i];
+  return null;
+}
+
+/* ===== [ADD] กล่องแจ้งเตือนว่าบัตรถูกใช้แล้ว ===== */
+function showGivenBox(r,code,uid,time){
+  g("verifyResult").innerHTML='<div class="vr" style="text-align:center;border:2px solid #e11d48;background:#fff1f2">'+
+    '<div style="font-size:44px">⛔</div><b style="color:#e11d48;font-size:17px">บัตรนี้รับของไปแล้ว</b>'+
+    '<p class="muted">'+r.ico+' '+r.name+'<br>รหัสบัตร: '+code+'<br>ผู้เล่น: '+uid+
+    (time?'<br>เวลาที่รับ: '+time:'')+'</p>'+
+    '<button class="primary" onclick="startScan(\'admin\')">📷 สแกนใบถัดไป</button></div>';
+  toast("⛔ บัตรนี้ถูกใช้รับของไปแล้ว");
+}
+
+/* ===== [ADD] ฝั่งผู้เล่น: ดึงสถานะ "รับแล้ว" จากเซิร์ฟเวอร์ ===== */
+function syncTickets(cb){
+  if(!S.tickets||!S.tickets.length){cb&&cb(false);return;}
+  gasGet({action:"status",uid:S.uid},function(res){
+    if(!res||!res.ok||!res.codes){cb&&cb(false);return;}
+    var map={},changed=false,i;
+    for(i=0;i<res.codes.length;i++)map[String(res.codes[i]).toUpperCase()]=1;
+    for(i=0;i<S.tickets.length;i++){
+      if(!S.tickets[i].confirmed&&map[String(S.tickets[i].code).toUpperCase()]){
+        S.tickets[i].confirmed=true;changed=true;
+      }
+    }
+    if(changed){save();render();}
+    cb&&cb(changed);
+  });
+}
+
+/* ===== [ADD] ตรวจสถานะซ้ำ ๆ ขณะเปิดบัตร QR อยู่ ===== */
+var tkPoll=null,tkPollN=0;
+function stopTkPoll(){if(tkPoll){clearInterval(tkPoll);tkPoll=null;}tkPollN=0;}
+function startTkPoll(code){
+  stopTkPoll();
+  tkPoll=setInterval(function(){
+    tkPollN++;
+    if(tkPollN>60){stopTkPoll();return;}
+    syncTickets(function(changed){
+      if(!changed)return;
+      for(var i=0;i<S.tickets.length;i++){
+        if(S.tickets[i].code===code&&S.tickets[i].confirmed){
+          stopTkPoll();showTicket(code);toast("✅ รับของเรียบร้อยแล้ว");
+        }
+      }
+    });
+  },5000);
+}
+function closeTicket(){stopTkPoll();closeM("mdTicket");}
+
+var FILTER="all";
+function setFilter(f){FILTER=f;g("f-all").className="f";g("f-todo").className="f";g("f-done").className="f";g("f-"+f).className="f active";renderPoints();}
+function switchTab(t){
+  g("tb-points").className=t==="points"?"tab active":"tab";
+  g("tb-rewards").className=t==="rewards"?"tab active":"tab";
+  g("tab-points").style.display=t==="points"?"flex":"none";
+  g("tab-rewards").style.display=t==="rewards"?"flex":"none";
+}
+
+
+function switchAdmin(t){
+  var a=["verify","gen","log","stock"];
+
+  for(var i=0;i<a.length;i++){
+    g("at-"+a[i]).className=a[i]===t?"tab active":"tab";
+    g("atab-"+a[i]).className=a[i]===t?"":"hidden";
+  }
+
+  // เมื่อเปิดแท็บจัดการสต็อก ให้โหลดข้อมูลจาก Google Sheets
+  if(t==="stock"){
+    renderAdminStock();
+    loadRewardStock_(true);
+  }
+}
+
+
+function qrImg(text,size){
+  var im=document.createElement("img");
+  im.src="https://api.qrserver.com/v1/create-qr-code/?size="+size+"x"+size+"&data="+encodeURIComponent(text);
+  im.style.width=size+"px";im.style.height=size+"px";return im;
+}
+
+function render(){
+  g("scoreNum").textContent=balance();
+  g("earned").textContent=earned();
+  g("spent").textContent=S.spent;
+  g("scanCount").textContent="สแกนแล้ว "+S.scanned.length+" จุด";
+  g("barFill").style.width=(S.scanned.length/POINTS.length*100)+"%";
+  g("ptDone").textContent=S.scanned.length+"/"+POINTS.length;
+  g("myBal").textContent=balance()+" คะแนน";
+  renderPoints();renderRewards();renderTickets();
+}
+function isDone(id){for(var i=0;i<S.scanned.length;i++)if(S.scanned[i].id===id)return true;return false;}
+function renderPoints(){
+  var h="";
+  for(var i=0;i<POINTS.length;i++){
+    var p=POINTS[i],d=isDone(p.id);
+    if(FILTER==="done"&&!d)continue;
+    if(FILTER==="todo"&&d)continue;
+    h+='<div class="pt '+(d?"done":"")+'"><div class="pt-no">'+(d?"✓":p.no)+'</div><div class="pt-name">'+p.name+'</div><div class="pt-pts">'+p.pts+' คะแนน</div></div>';
+  }
+  g("pointList").innerHTML=h||'<div class="empty">ไม่มีรายการ</div>';
+}
+
+function renderRewards() {
+  var h = "";
+
+  for (var i = 0; i < REWARDS.length; i++) {
+    var r = REWARDS[i];
+    var stock = Number(r.stock) || 0;
+    var hasStock = stock > 0;
+    var ok = balance() >= r.cost && hasStock;
+
+    h +=
+      '<div class="rw">' +
+        '<div class="rw-ico" style="background:' + r.bg + '">' +
+          r.ico +
+        '</div>' +
+
+        '<div class="rw-info">' +
+          '<b>' + r.name + '</b>' +
+          '<small>ใช้ ' + r.cost + ' คะแนน</small>' +
+          '<small style="display:block;margin-top:5px;' +
+          'color:' + (hasStock ? '#27834b' : '#d62828') + ';' +
+          'font-weight:700;">' +
+          (hasStock ? '📦 เหลือ ' + stock + ' ชิ้น' : 'หมดแล้ว') +
+          '</small>' +
+        '</div>' +
+
+        '<button ' + (ok ? '' : 'disabled') +
+        ' onclick="startRedeem(\'' + r.id + '\')">' +
+          (hasStock ? (ok ? 'แลกเลย' : 'คะแนนไม่พอ') : 'หมดแล้ว') +
+        '</button>' +
+      '</div>';
+  }
+
+  g("rewardList").innerHTML = h;
+}
+
+function getRw(id){for(var i=0;i<REWARDS.length;i++)if(REWARDS[i].id===id)return REWARDS[i];return {id:id,name:id,ico:"🎁",bg:"#eee",cost:0};}
+function renderTickets(){
+  if(!S.tickets.length){g("ticketList").innerHTML='<div class="empty"><div class="big">🎫</div>ยังไม่มีบัตรรับของรางวัล</div>';return;}
+  var h="";
+  for(var i=0;i<S.tickets.length;i++){var t=S.tickets[i],r=getRw(t.reward);
+    h+='<div class="tk"><div class="rw-ico" style="background:'+r.bg+';width:44px;height:44px;font-size:22px">'+r.ico+'</div><div class="rw-info"><b>'+r.name+'</b><small>รหัส '+t.code+'</small></div><div><span class="tk-s '+(t.confirmed?"s-ok":"s-wait")+'">'+(t.confirmed?"✅ รับของแล้ว":"⏳ รอรับของ")+'</span><br><button onclick="showTicket(\''+t.code+'\')" style="margin-top:6px">แสดง QR</button></div></div>';}
+  g("ticketList").innerHTML=h;
+}
+
+var qr=null,MODE="checkin";
+function startScan(mode){
+  MODE=mode;
+  g("scanTitle").textContent=mode==="admin"?"สแกนบัตรรับของรางวัล":"สแกน QR Code เช็คอิน";
+  g("scanHint").textContent=mode==="admin"?"หันกล้องไปที่ QR บัตรของผู้ร่วมสนุก":"หันกล้องไปที่ QR Code ประจำจุด";
+  if(mode==="admin"){ closeM("mdAdmin"); }
+  openM("mdScan");
+  if(typeof Html5Qrcode==="undefined"){toast("โหลดตัวอ่าน QR ไม่ได้ ใช้ช่องกรอกรหัสแทนได้");return;}
+  qr=new Html5Qrcode("reader");
+  qr.start({facingMode:"environment"},{fps:10,qrbox:{width:230,height:230}},
+    function(txt){stopScan();closeScan();handleCode(txt);},function(){})
+   .catch(function(){toast("เปิดกล้องไม่ได้ — ต้องเปิดผ่าน https และกดอนุญาตกล้อง");});
+}
+function stopScan(){if(qr){try{qr.stop().then(function(){qr.clear();});}catch(e){}qr=null;}}
+function closeScan(){
+  stopScan();
+  closeM("mdScan");
+  if(MODE==="admin"){ openM("mdAdmin"); }
+}
+
+function closeAdmin(){ closeM("mdAdmin"); }
+function useManual(){var v=g("manualCode").value.trim();if(!v)return;g("manualCode").value="";stopScan();closeScan();handleCode(v);}
+
+function handleCode(txt){
+
+  txt = (txt || "").trim();
+
+  // โหมดเจ้าหน้าที่ยังคงใช้ระบบเดิม
+  if(MODE === "admin"){
+    return adminVerify(txt);
+  }
+
+  // ตรวจสอบสมาชิก
+  var uid = CURRENT_MEMBER && CURRENT_MEMBER.uid
+    ? String(CURRENT_MEMBER.uid)
+    : String(S.uid || "");
+
+  if(!uid){
+    return toast("❌ ไม่พบข้อมูลสมาชิก กรุณาเข้าสู่ระบบใหม่");
+  }
+
+  toast("⏳ กำลังตรวจสอบ QR และบันทึกคะแนน...");
+
+  // ส่ง QR ใหม่ไปตรวจสอบที่ Google Sheets
+  sendScanRequest({
+    action: "scan",
+    uid: uid,
+    code: txt
+  },function(res){
+
+    if(!res || !res.ok){
+      return toast(
+        "⚠️ " + ((res && res.error) || "สแกนไม่สำเร็จ")
+      );
+    }
+
+    // อัปเดตคะแนนล่าสุดจาก Google Sheets
+    if(CURRENT_MEMBER){
+      CURRENT_MEMBER.points = Number(res.balance);
+      window.currentMember = CURRENT_MEMBER;
+
+      try{
+        localStorage.setItem(
+          MEMBER_STORAGE_KEY,
+          JSON.stringify(CURRENT_MEMBER)
+        );
+      }catch(e){}
+    }
+
+    // บันทึกประวัติสแกนในเครื่องเพื่อแสดงผล
+    var alreadyListed = false;
+
+    for(var i = 0; i < S.scanned.length; i++){
+      if(S.scanned[i].id === res.pointId){
+        alreadyListed = true;
+        break;
+      }
+    }
+
+    if(!alreadyListed){
+      S.scanned.push({
+        id: res.pointId,
+        no: Number(String(res.pointId).substring(1)),
+        name: res.pointName,
+        pts: Number(res.points),
+        time: new Date().toLocaleString("th-TH")
+      });
+    }
+
+    save();
+    render();
+
+    // แสดงคะแนนที่ได้รับ
+    showPopup(res.pointName, res.points);
+
+    console.log("บันทึกคะแนนสำเร็จ:", res);
+  });
+}
+
+
+var pendingReward=null,satVal="";
+function setSat(el,v){satVal=v;var b=g("satBox").getElementsByTagName("button");for(var i=0;i<b.length;i++)b[i].className="";el.className="on";}
+function startRedeem(id){
+  var r=getRw(id);
+  if(balance()<r.cost)return toast("คะแนนไม่พอ");
+  pendingReward=r;
+  if(S.survey){if(confirm("ยืนยันใช้ "+r.cost+" คะแนน แลก "+r.name+" ?"))doRedeem();}
+  else openM("mdSurvey");
+}
+function submitSurvey(e){
+  e.preventDefault();
+  if(!satVal){toast("กรุณาเลือกระดับความพึงพอใจ");return false;}
+  var f=e.target;
+  S.survey={fullname:f.fullname.value,age:f.age.value,address:f.address.value,
+    travel:f.travel.value,shuttle:f.shuttle.value,visits:f.visits.value,
+    satisfaction:satVal,suggest:(f.suggest.value||"-").substring(0,300)};
+  save();closeM("mdSurvey");doRedeem();return false;
+}
+
+function doRedeem() {
+  var r = pendingReward;
+
+  if (!r) {
+    return toast("ไม่พบรายการของรางวัล");
+  }
+
+  if (balance() < r.cost) {
+    return toast("คะแนนไม่เพียงพอ");
+  }
+
+  var code = r.id.substring(0, 2).toUpperCase() +
+    Date.now().toString(36).slice(-5).toUpperCase();
+
+  toast("⏳ กำลังตรวจสอบสต็อกและบันทึกการแลก...");
+
+  // รอคำยืนยันจาก Google Apps Script ก่อน
+  sendSheet(r, code, function(result) {
+
+    if (!result || !result.ok || !result.saved) {
+      toast(
+        result && result.error
+          ? result.error
+          : "แลกรางวัลไม่สำเร็จ กรุณาลองใหม่"
+      );
+
+      loadRewardStock_(true);
+      return;
+    }
+
+    // เซิร์ฟเวอร์ยืนยันแล้ว จึงหักคะแนน
+    S.spent += r.cost;
+
+    // สร้างบัตรรับของรางวัล
+    S.tickets.push({
+      reward: r.id,
+      code: code,
+      confirmed: false,
+      time: new Date().toLocaleString("th-TH")
+    });
+
+    save();
+    render();
+    showTicket(code);
+
+    toast("🎉 แลก " + r.name + " สำเร็จ");
+
+    // อัปเดตสต็อกล่าสุดจาก Google Sheets
+    loadRewardStock_(true);
+  });
+}
+
+
+function sendSheet(r, code, callback) {
+
+  if (!CONFIG.GAS_URL) {
+    callback({
+      ok: false,
+      error: "ไม่พบ URL Google Apps Script"
+    });
+    return;
+  }
+
+  var iframeName = "redeem_" + Date.now();
+
+  var iframe = document.createElement("iframe");
+  iframe.name = iframeName;
+  iframe.style.display = "none";
+  document.body.appendChild(iframe);
+
+  var form = document.createElement("form");
+  form.method = "POST";
+  form.action = CONFIG.GAS_URL;
+  form.target = iframeName;
+
+  var input = document.createElement("input");
+  input.type = "hidden";
+  input.name = "data";
+
+  var d = {
+    action: "redeem",
+    uid: CURRENT_MEMBER && CURRENT_MEMBER.uid
+  ? CURRENT_MEMBER.uid
+  : S.uid,
+    rewardId: r.id,
+    reward: r.name,
+    cost: r.cost,
+    code: code,
+    totalScan: S.scanned.length,
+    totalEarn: earned()
+  };
+
+  if (S.survey) {
+    for (var k in S.survey) {
+      d[k] = S.survey[k];
+    }
+  }
+
+  input.value = JSON.stringify(d);
+
+  form.appendChild(input);
+  document.body.appendChild(form);
+
+  var finished = false;
+  var timer;
+
+  function cleanup() {
+    window.removeEventListener("message", receiveResult);
+    clearTimeout(timer);
+
+    try {
+      document.body.removeChild(form);
+      document.body.removeChild(iframe);
+    } catch(e) {}
+  }
+
+  
+  function finish(result) {
+    if (finished) return;
+
+    finished = true;
+    cleanup();
+
+    // หลังแลกสำเร็จ ให้อ่านคะแนนล่าสุดจาก Google Sheets
+    if (result && result.ok && result.saved) {
+
+      gasGet({
+        action: "member",
+        uid: S.uid
+      }, function(memberRes) {
+
+        if (
+          memberRes &&
+          memberRes.ok &&
+          memberRes.member
+        ) {
+
+          var latestMember = CURRENT_MEMBER || {};
+
+          for (var key in memberRes.member) {
+            latestMember[key] = memberRes.member[key];
+          }
+
+          latestMember.points = Number(memberRes.member.points);
+
+          CURRENT_MEMBER = latestMember;
+          window.currentMember = latestMember;
+
+          try {
+            localStorage.setItem(
+              MEMBER_STORAGE_KEY,
+              JSON.stringify(latestMember)
+            );
+          } catch(e) {}
+
+          render();
+        }
+
+        if (callback) callback(result);
+      });
+
+      return;
+    }
+
+    if (callback) callback(result);
+  }
+
+
+  function receiveResult(event) {
+
+    var packet = event.data;
+
+    if (!packet || packet.type !== "msp-redeem") return;
+
+    if (!packet.result ||
+        typeof packet.result.ok !== "boolean") return;
+
+    finish(packet.result);
+  }
+
+  window.addEventListener("message", receiveResult);
+
+  timer = setTimeout(function() {
+    finish({
+      ok: false,
+      error: "ไม่ได้รับคำตอบจากระบบ กรุณาตรวจสอบการเชื่อมต่อ"
+    });
+  }, 20000);
+
+  form.submit();
+}
+
+
+/* ===== ปรับสต็อกของรางวัลตามจำนวนที่กรอก ===== */
+function changeRewardStock(rewardId, change) {
+
+  var amountText = prompt(
+    change > 0
+      ? "ต้องการเพิ่มสต็อกกี่ชิ้น?"
+      : "ต้องการลดสต็อกกี่ชิ้น?",
+    "1"
+  );
+
+  if (amountText === null) return;
+
+  var amount = Number(amountText);
+
+  if (!Number.isInteger(amount) || amount <= 0) {
+    toast("กรุณากรอกจำนวนเต็มที่มากกว่า 0");
+    return;
+  }
+
+  var actionText = change > 0 ? "เพิ่ม" : "ลด";
+
+  if (!confirm("ยืนยัน" + actionText + "สต็อกจำนวน " + amount + " ชิ้นใช่หรือไม่?")) {
+    return;
+  }
+
+  var iframeName = "stock_" + Date.now();
+
+  var iframe = document.createElement("iframe");
+  iframe.name = iframeName;
+  iframe.style.display = "none";
+  document.body.appendChild(iframe);
+
+  var form = document.createElement("form");
+  form.method = "POST";
+  form.action = CONFIG.GAS_URL;
+  form.target = iframeName;
+
+  var input = document.createElement("input");
+  input.type = "hidden";
+  input.name = "data";
+
+  input.value = JSON.stringify({
+    action: "stockAdjust",
+    pin: CONFIG.ADMIN_PIN,
+    rewardId: rewardId,
+    change: change * amount
+  });
+
+  form.appendChild(input);
+  document.body.appendChild(form);
+
+  var finished = false;
+  var timer;
+
+  function cleanup() {
+    window.removeEventListener("message", receiveResult);
+    clearTimeout(timer);
+    try {
+      document.body.removeChild(form);
+      document.body.removeChild(iframe);
+    } catch(e) {}
+  }
+
+  function finish(result) {
+    if (finished) return;
+    finished = true;
+    cleanup();
+
+    if (result && result.ok) {
+      toast("ปรับสต็อกสำเร็จ เหลือ " + result.stock + " ชิ้น");
+      loadRewardStock_(true);
+    } else {
+      toast("ปรับสต็อกไม่สำเร็จ: " +
+        (result && result.error ? result.error : "เกิดข้อผิดพลาด"));
+    }
+  }
+
+  function receiveResult(event) {
+    var packet = event.data;
+    if (!packet || packet.type !== "msp-stock-adjust") return;
+    if (!packet.result) return;
+    finish(packet.result);
+  }
+
+  window.addEventListener("message", receiveResult);
+
+  timer = setTimeout(function() {
+    finish({
+      ok: false,
+      error: "ไม่ได้รับคำตอบจากระบบ กรุณาลองใหม่"
+    });
+  }, 20000);
+
+  form.submit();
+}
+
+
+
+function showTicket(code){
+  var t=null;for(var i=0;i<S.tickets.length;i++)if(S.tickets[i].code===code)t=S.tickets[i];
+  if(!t)return;
+  var r=getRw(t.reward);
+  var body='<div class="rw-ico" style="margin:0 auto 10px;background:'+r.bg+';width:70px;height:70px;font-size:36px">'+r.ico+'</div>'+
+    '<b style="font-size:19px">'+r.name+'</b>'+
+    '<p class="muted">'+(t.confirmed?"รับของเรียบร้อยแล้ว — บัตรนี้ใช้แล้ว":"แสดง QR นี้ให้เจ้าหน้าที่สแกน")+'</p>';
+  if(t.confirmed){
+    body+='<div style="display:flex;justify-content:center;background:#f1f5f9;padding:26px;border-radius:20px;font-size:54px">✅</div>';
+  }else{
+    body+='<div id="tkQR" style="display:flex;justify-content:center;background:#fff;padding:16px;border-radius:20px"></div>';
+  }
+  body+='<p style="margin-top:10px;font-weight:700">รหัส '+t.code+'</p>'+
+    '<span class="tk-s '+(t.confirmed?"s-ok":"s-wait")+'">'+(t.confirmed?"✅ รับของแล้ว":"⏳ รอรับของ")+'</span>';
+  g("ticketBody").innerHTML=body;
+  if(!t.confirmed){
+    g("tkQR").appendChild(qrImg(CONFIG.PT+S.uid+"|"+t.reward+"|"+t.code,200));
+    startTkPoll(code);
+  }else{ stopTkPoll(); }
+  openM("mdTicket");
+}
+
+
+function adminLogin(){
+
+  var v = g("adminPin").value.replace(/\s/g,"");
+
+  if(!v){
+    g("adminErr").textContent = "กรุณาใส่รหัสเจ้าหน้าที่";
+    return;
+  }
+
+  g("adminErr").textContent = "⏳ กำลังตรวจสอบรหัสเจ้าหน้าที่...";
+
+  sendStaffPointQrs(v,function(res){
+
+    if(
+      !res ||
+      !res.ok ||
+      !Array.isArray(res.points) ||
+      res.points.length !== 69
+    ){
+      g("adminErr").textContent =
+        (res && res.error) || "ไม่สามารถโหลด QR ทั้ง 69 จุดได้";
+      return;
+    }
+
+    g("adminPin").value = "";
+    g("adminErr").textContent = "";
+
+    openM("mdAdmin");
+    buildQR(res.points);
+    renderLog();
+
+  });
+}
+
+var LOG=[];try{LOG=JSON.parse(localStorage.getItem("msp69log"))||[];}catch(e){LOG=[];}
+
+
+function buildQR(points){
+
+  var gr = g("qrGrid");
+  if(!gr) return;
+
+  if(!Array.isArray(points) || points.length !== 69){
+    gr.textContent = "ไม่พบข้อมูล QR ครบ 69 จุด";
+    return;
+  }
+
+  gr.innerHTML = "";
+
+  for(var i = 0; i < points.length; i++){
+
+    var p = points[i];
+
+    var d = document.createElement("div");
+    d.className = "qr-item";
+
+    d.appendChild(qrImg(p.code,120));
+
+    var n = document.createElement("div");
+    n.className = "n";
+    n.textContent =
+      "จุดที่ " + p.no + " · " + p.pts + " คะแนน";
+
+    var name = document.createElement("div");
+    name.textContent = p.name;
+
+    n.appendChild(document.createElement("br"));
+    n.appendChild(name);
+
+    d.appendChild(n);
+
+    var c = document.createElement("div");
+    c.className = "c";
+    c.textContent = p.code;
+
+    d.appendChild(c);
+    gr.appendChild(d);
+  }
+
+  console.log("แสดง QR สำเร็จ:", points.length, "จุด");
+}
+
+
+function adminVerify(txt){
+  if(txt.indexOf(CONFIG.PT)!==0)return toast("❌ ไม่ใช่บัตรรับของรางวัล");
+  var a=txt.split("|"),uid=a[1],rw=a[2],code=a[3],r=getRw(rw);
+
+  // 1) เช็คจากบันทึกในเครื่องก่อน (เร็ว + ใช้ได้แม้เน็ตหลุด)
+  var lg=findGiven(code);
+  if(lg)return showGivenBox(r,code,uid,lg.time);
+
+  // 2) เช็คกับเซิร์ฟเวอร์ (กันข้ามเครื่องแอดมิน)
+  g("verifyResult").innerHTML='<div class="vr" style="text-align:center"><div style="font-size:34px">⏳</div><b>กำลังตรวจสอบสถานะบัตร...</b><p class="muted">รหัสบัตร: '+code+'</p></div>';
+  gasGet({action:"check",code:code,uid:uid},function(res){
+    if(res&&res.ok&&res.confirmed){
+      LOG.push({code:code,reward:r.name,uid:uid,time:res.time||"-"});
+      try{localStorage.setItem("msp69log",JSON.stringify(LOG));}catch(e){}
+      renderLog();
+      return showGivenBox(r,code,uid,res.time);
+    }
+    var warn=res?"":'<p class="muted" style="color:#d97706">⚠️ ตรวจสอบกับเซิร์ฟเวอร์ไม่ได้ — กรุณาตรวจสอบก่อนจ่ายของ</p>';
+    g("verifyResult").innerHTML='<div class="vr"><b style="font-size:17px">'+r.ico+' '+r.name+'</b>'+
+      '<p class="muted">รหัสบัตร: '+code+'<br>ผู้เล่น: '+uid+'</p>'+warn+
+      '<button class="primary" id="btnGive" onclick="confirmGive(\''+uid+'\',\''+rw+'\',\''+code+'\')">✅ ยืนยันการรับของที่ระลึก</button></div>';
+  });
+}
+function confirmGive(uid,rw,code){
+  var r=getRw(rw),btn=g("btnGive");
+  var lg=findGiven(code);
+  if(lg)return showGivenBox(r,code,uid,lg.time);
+  if(btn&&btn.disabled)return;
+  if(btn){btn.disabled=true;btn.textContent="⏳ กำลังยืนยัน...";}
+  sendToBeacon({action:"confirm",code:code,uid:uid,reward:r.name,time:new Date().toLocaleString("th-TH")},function(){
+    localGive(uid,rw,code);
+  });
+}
+function localGive(uid,rw,code){
+  var r=getRw(rw),now=new Date().toLocaleString("th-TH");
+  if(!findGiven(code)){
+    LOG.push({code:code,reward:r.name,uid:uid,time:now});
+    try{localStorage.setItem("msp69log",JSON.stringify(LOG));}catch(e){}
+  }
+  for(var i=0;i<S.tickets.length;i++)if(S.tickets[i].code===code){S.tickets[i].confirmed=true;save();render();}
+  g("verifyResult").innerHTML='<div class="vr" style="text-align:center"><div style="font-size:44px">✅</div><b>ยืนยันสำเร็จ</b><p class="muted">'+r.name+' · '+code+'<br>'+now+'</p><button class="primary" onclick="startScan(\'admin\')">📷 สแกนใบถัดไป</button></div>';
+  renderLog();
+  toast("ยืนยันการรับของเรียบร้อย");
+}
+function renderLog(){
+  if(!LOG.length){g("adminLog").innerHTML='<div class="empty"><div class="big">📋</div>ยังไม่มีการยืนยันรับของ</div>';return;}
+  var h="";for(var i=LOG.length-1;i>=0;i--){var l=LOG[i];
+    h+='<div class="his"><div><b>'+l.reward+'</b><br><small>'+l.code+' · '+l.time+'</small></div><span class="tk-s s-ok">รับแล้ว</span></div>';}
+  g("adminLog").innerHTML=h;
+}
+
+
+/* ===== สมาชิกแบบฟอร์มครั้งเดียว ไม่ใช้รหัสผ่าน ===== */
+var CURRENT_MEMBER = null;
+var MEMBER_STORAGE_KEY = "msp69_member";
+var DEVICE_KEY_STORAGE = "msp69_device_key";
+
+function makeDeviceKey_() {
+  var key = "";
+  try {
+    if (window.crypto && window.crypto.getRandomValues) {
+      var bytes = new Uint8Array(24);
+      window.crypto.getRandomValues(bytes);
+      for (var i = 0; i < bytes.length; i++) key += bytes[i].toString(16).padStart(2, "0");
+    }
+  } catch (e) {}
+  if (!key) key = "msp-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+  return key;
+}
+
+function getDeviceKey_() {
+  var key = "";
+  try { key = localStorage.getItem(DEVICE_KEY_STORAGE) || ""; } catch (e) {}
+  if (!key) {
+    key = makeDeviceKey_();
+    try { localStorage.setItem(DEVICE_KEY_STORAGE, key); } catch (e) {}
+  }
+  return key;
+}
+
+function activateMember_(member, saveProfile) {
+  if (!member || !member.uid) throw new Error("ข้อมูลสมาชิกจากระบบไม่ครบ");
+  CURRENT_MEMBER = member;
+
+console.log("สมาชิกปัจจุบัน:", CURRENT_MEMBER);
+console.log("UID:", CURRENT_MEMBER.uid);
+console.log("คะแนนจาก Google Sheets:", CURRENT_MEMBER.points);
+  
+  window.currentMember = member;
+  S.uid = String(member.uid);
+  save();
+  if (saveProfile !== false) {
+    try { localStorage.setItem(MEMBER_STORAGE_KEY, JSON.stringify(member)); } catch (e) {}
+  }
+
+  var page = document.getElementById("memberPage");
+  var app = document.querySelector(".app");
+  if (page) page.style.display = "none";
+  if (app) app.style.display = "flex";
+
+  var name = document.getElementById("memberName");
+  if (name) name.textContent = "สมาชิก: " + (member.fullname || member.uid);
+  render();
+  syncTickets();
+}
+
+
+console.log("กำลังเรียก restoreMember_");
+
+function restoreMember_() {
+  console.log("DEVICE KEY ปัจจุบัน:", getDeviceKey_());
+
+  var member = null;
+
+  try {
+    member = JSON.parse(
+      localStorage.getItem(MEMBER_STORAGE_KEY) || "null"
+    );
+  } catch (e) {}
+
+  if (!member || !member.uid) {
+    var page = document.getElementById("memberPage");
+    var app = document.querySelector(".app");
+
+    if (page) page.style.display = "flex";
+    if (app) app.style.display = "none";
+    return;
+  }
+
+  console.log("กำลังดึงคะแนนล่าสุดจาก Google Sheets:", member.uid);
+
+  gasGet({
+    action: "member",
+    uid: member.uid
+  }, function(res) {
+
+    console.log("ข้อมูลสมาชิกจาก Google Sheets:", res);
+
+    if (
+      res &&
+      res.ok &&
+      res.member &&
+      String(res.member.uid).toUpperCase() ===
+      String(member.uid).toUpperCase()
+    ) {
+
+      // รวมข้อมูลเดิมกับข้อมูลล่าสุดจาก Google Sheets
+      var latestMember = {};
+
+      for (var key in member) {
+        latestMember[key] = member[key];
+      }
+
+      for (var key2 in res.member) {
+        latestMember[key2] = res.member[key2];
+      }
+
+      latestMember.points = Number(res.member.points);
+
+      // เปิดหน้าเว็บด้วยข้อมูลคะแนนล่าสุด
+      activateMember_(latestMember, false);
+
+      // บันทึกข้อมูลสมาชิกใหม่ลงเครื่อง
+      try {
+        localStorage.setItem(
+          MEMBER_STORAGE_KEY,
+          JSON.stringify(latestMember)
+        );
+      } catch (e) {
+        console.error("บันทึกข้อมูลสมาชิกไม่สำเร็จ:", e);
+      }
+
+      console.log(
+        "คะแนนล่าสุดที่โหลดได้:",
+        latestMember.points
+      );
+
+    } else {
+
+      console.error("โหลดข้อมูลสมาชิกจาก Google Sheets ไม่สำเร็จ:", res);
+
+      // หากเชื่อมต่อไม่ได้ ให้ใช้ข้อมูลเดิมชั่วคราว
+      activateMember_(member, false);
+
+      if (typeof toast === "function") {
+        toast("ตรวจสอบคะแนนล่าสุดไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ต");
+      }
+    }
+  });
+}
+
+
+function memberStart(event) {
+  if (event && event.preventDefault) event.preventDefault();
+
+  console.log("DEVICE KEY ปัจจุบัน:", getDeviceKey_());
+  var fullname = document.getElementById("memberFullname").value.trim();
+  var address = document.getElementById("memberAddress").value.trim();
+  var age = Number(document.getElementById("memberAge").value);
+  var visits = document.getElementById("memberVisits").value;
+  var consent = document.getElementById("memberConsent").checked;
+  var msg = document.getElementById("memberMessage");
+  var button = document.getElementById("memberSubmit");
+
+  if (!fullname || !address || !age || age < 1 || age > 120 || !visits) {
+    msg.textContent = "กรุณากรอกชื่อ ที่อยู่ อายุ และจำนวนครั้งที่เคยเข้าชมให้ครบถ้วน";
+    return false;
+  }
+  if (!consent) {
+    msg.textContent = "กรุณายืนยันความยินยอมก่อนดำเนินการ";
+    return false;
+  }
+  if (!CONFIG.GAS_URL) {
+    msg.textContent = "ยังไม่ได้กำหนด URL ของ Google Apps Script";
+    return false;
+  }
+
+  msg.textContent = "กำลังบันทึกข้อมูลสมาชิก...";
+  button.disabled = true;
+  button.textContent = "กำลังบันทึกข้อมูล...";
+
+  var iframeName = "member_start_" + Date.now();
+  var iframe = document.createElement("iframe");
+  iframe.name = iframeName;
+  iframe.style.display = "none";
+  document.body.appendChild(iframe);
+
+  var form = document.createElement("form");
+  form.method = "POST";
+  form.action = CONFIG.GAS_URL;
+  form.target = iframeName;
+  var input = document.createElement("input");
+  input.type = "hidden";
+  input.name = "data";
+  input.value = JSON.stringify({
+    action: "memberStart",
+    deviceKey: getDeviceKey_(),
+    fullname: fullname,
+    address: address,
+    age: age,
+    visits: visits,
+    consent: true
+  });
+  form.appendChild(input);
+  document.body.appendChild(form);
+
+  var finished = false;
+  var timeoutId = null;
+  function cleanup() {
+    window.removeEventListener("message", receiveResult);
+    if (timeoutId) clearTimeout(timeoutId);
+    try { document.body.removeChild(form); } catch (e) {}
+    try { document.body.removeChild(iframe); } catch (e) {}
+    button.disabled = false;
+    button.textContent = "บันทึกข้อมูลและเข้าสู่เว็บไซต์";
+  }
+
+  function receiveResult(event) {
+    var packet = event.data;  
+    if (!packet || packet.type !== "msp-member-start") return;
+    if (finished) return;
+    finished = true;
+    cleanup();
+
+    var result = packet.result || {};
+    if (!result.ok || !result.member) {
+      msg.textContent = result.message || result.error || "บันทึกข้อมูลไม่สำเร็จ กรุณาลองใหม่";
+      return;
+    }
+
+    try {
+      activateMember_(result.member, true);
+      toast("บันทึกข้อมูลเรียบร้อย ยินดีต้อนรับเข้าสู่ MUSEUM POINT");
+    } catch (err) {
+      msg.textContent = "บันทึกสำเร็จ แต่เปิดหน้าเว็บไซต์ไม่สำเร็จ: " + String(err.message || err);
+    }
+  }
+
+  window.addEventListener("message", receiveResult);
+  form.submit();
+  timeoutId = setTimeout(function() {
+    if (finished) return;
+    finished = true;
+    cleanup();
+    msg.textContent = "ยังไม่ได้รับคำตอบจาก Google Apps Script กรุณาตรวจสอบ URL และการ Deploy แล้วลองใหม่";
+  }, 20000);
+  return false;
+}
+
+/* ===== เริ่มระบบ ===== */
+var sh="",SATS=["มากที่สุด","มาก","พอใช้","น้อย","น้อยที่สุด"];
+
+for(var s=0;s<SATS.length;s++)
+  sh+='<button type="button" onclick="setSat(this,\''+SATS[s]+'\')">'+SATS[s]+'</button>';
+
+g("satBox").innerHTML=sh;
+g("adminPin").addEventListener("keydown",function(e){if(e.key==="Enter")adminLogin();});
+g("jsflag").style.display="block";
+g("jsflag").textContent="✅ ระบบพร้อมใช้งาน · เชื่อมต่อ Google Sheet แล้ว";
+
+render();
+loadPointList_();
+restoreMember_();
+
+// โหลดสต็อกครั้งแรก
+loadRewardStockFrame_(true);
+
+// อัปเดตสต็อกทุก 10 วินาที
+setInterval(function() {
+  if (!document.hidden) {
+    loadRewardStock_(true);
+  }
+}, 10000);
+
+/* ===== sync สถานะบัตร ===== */
+document.addEventListener("visibilitychange",function(){
+  if (!document.hidden) syncTickets();
+});
+  </script>
+ </body>
+</html>
